@@ -1,3 +1,20 @@
+## 1.5.0
+
+Both platforms. **Both native binaries are rebuilt in this release** (the bundled Android
+`tools:1.11` and the iOS `ScanMyNet.xcframework`). No API change.
+
+* **Changed (both, bundled SDKs):** the source of the speed test changed. The plan is the same
+  one on Android and iOS as before: the same payload sizes, the same limits, the same arithmetic
+  and decimal Mbps. Don't trend a customer's speed across this upgrade.
+* **Check on Android:** the speed test now sends plain HTTP, so your app has to permit cleartext
+  traffic (step 2 of "Platform setup", "Android" in the README). Router identification already needed
+  it, so an app that followed the README has nothing to do. Without it the scan still finishes,
+  but the report has no speed result.
+* **Nothing to do on iOS:** the speed test needs no `Info.plist` key. It does not go through
+  `URLSession`, so App Transport Security does not apply to it.
+* **Changed (Android, bundled SDK):** `tools:1.11` (was 1.10).
+* **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios`.
+
 ## 1.4.1
 
 iOS only.

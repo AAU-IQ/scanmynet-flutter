@@ -5,7 +5,8 @@
   cleartext HTTP is blocked by default, which silently drops that fetch and leaves the
   router's make/model/manufacturer as "Unknown" (SSDP itself is raw UDP and still works,
   so the router IP shows but its identity does not). Permitting cleartext restores router
-  identification. The report backend is HTTPS and is unaffected — cleartext is permitted,
+  identification. The speed test sends plain HTTP too, and without this the report has no
+  speed result. The report backend is HTTPS and is unaffected — cleartext is permitted,
   not forced, so HTTPS endpoints still use TLS. Mirrors the native ScanMyNet app.
 -->
 <network-security-config>
