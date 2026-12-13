@@ -20,7 +20,7 @@ dependencies:
 | Android SDK | compileSdk 36, minSdk 24 |
 | Java | 17 |
 | iOS / CocoaPods | deployment target ≥ 15.0 |
-| Xcode | 27+ (the bundled `ScanMyNet.xcframework` is built with Swift 6.4; Xcode 26 cannot import it) |
+| Xcode | 26.6+ (the bundled `ScanMyNet.xcframework` is built with Xcode 26.6, Swift 6.3.3; an older Xcode cannot import it) |
 | FVM (recommended) | any |
 
 ## Platform setup

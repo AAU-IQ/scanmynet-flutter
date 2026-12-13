@@ -13,7 +13,9 @@ Both platforms. **Both native binaries are rebuilt in this release** (the bundle
 * **Nothing to do on iOS:** the speed test needs no `Info.plist` key. It does not go through
   `URLSession`, so App Transport Security does not apply to it.
 * **Changed (Android, bundled SDK):** `tools:1.11` (was 1.10).
-* **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios`.
+* **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios`
+  with Xcode 26.6 (Swift 6.3.3). 1.4.1 was built with Xcode 27 and needed Xcode 27 to build an
+  app; this build needs Xcode 26.6 or later.
 
 ## 1.4.1
 
