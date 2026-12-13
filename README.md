@@ -9,7 +9,7 @@ backend.
 
 ```yaml
 dependencies:
-  scanmynet_sdk: ^1.4.0
+  scanmynet_sdk: ^1.5.0
 ```
 
 ## Prerequisites
@@ -20,7 +20,7 @@ dependencies:
 | Android SDK | compileSdk 36, minSdk 24 |
 | Java | 17 |
 | iOS / CocoaPods | deployment target ≥ 15.0 |
-| Xcode | 15+ |
+| Xcode | 26.6+ (the bundled `ScanMyNet.xcframework` is built with Xcode 26.6, Swift 6.3.3; an older Xcode cannot import it) |
 | FVM (recommended) | any |
 
 ## Platform setup
@@ -47,10 +47,11 @@ runtime (e.g. with `permission_handler`):
 Without location **granted at runtime**, Android anonymises Wi-Fi data and the
 report's `userWifiNetwork` section comes back with placeholder values.
 
-**2. Cleartext HTTP, for router identification.** The UPnP/SSDP step fetches the
-router's device-description XML over plain HTTP (e.g.
-`http://192.168.0.1/rootDesc.xml`). Android 9+ blocks cleartext by default,
-which silently leaves `customerRouterDetails.make`/`model` as "Unknown" (SSDP
+**2. Cleartext HTTP, for the speed test and router identification.** The speed
+test sends plain HTTP, and the UPnP/SSDP step fetches the router's
+device-description XML over plain HTTP (e.g. `http://192.168.0.1/rootDesc.xml`).
+Android 9+ blocks cleartext by default, which silently leaves the report without
+a speed result and `customerRouterDetails.make`/`model` as "Unknown" (SSDP
 itself is raw UDP and still works, so the router IP appears but its identity does
 not).
 
@@ -178,6 +179,9 @@ if you want to copy them.
 | `NSAllowsLocalNetworking` | the router is found but its description can't be read, so no make/model |
 | `com.apple.developer.networking.multicast` | router (SSDP/UPnP) discovery finds nothing |
 | `com.apple.developer.networking.wifi-info` | SSID/BSSID come back empty |
+
+The speed test needs no `Info.plist` key on iOS, although it sends plain HTTP: it
+does not go through `URLSession`, so App Transport Security does not apply to it.
 
 Writing the two entitlements into the file is only half of it — each also has to
 be enabled on your App ID in the Apple Developer portal, or signing fails:
@@ -428,7 +432,7 @@ device on iOS until 1.1.8.
 defensively with `?.` and treat `null` as "not measured":
 
 > **Speed figures are comparable across platforms.** Both SDKs measure against
-> `speed.cloudflare.com` with the same plan: payloads grow from 100 KB until a
+> the same test server with the same plan: payloads grow from 100 KB until a
 > request takes a second, each direction stops at 150 MB or 45 s, and the figure
 > is the 90th percentile of the per-request rates. A slow connection therefore
 > finishes the speed test in about a minute and a half instead of stalling the
@@ -438,6 +442,9 @@ defensively with `?.` and treat `null` as "not measured":
 > decimal Mbps; earlier releases reported Mibit/s, which reads 4.86% low, and
 > measured a single large download against another server. Don't trend a
 > customer's speed across the upgrade.
+>
+> **The source of the speed test changed in 1.5.0.** The plan and the unit are
+> the same, but don't trend a customer's speed across that upgrade either.
 >
 > **Upload figures are comparable from 1.1.11.** Before that, iOS read 1–3 Mbps
 > on every connection however fast it was — one report read 131 down and 2.4 up,
@@ -541,7 +548,7 @@ identifiers. Unrecognised values resolve to `unknown` rather than throwing.
 
 | Artifact | Maven coordinates | Source |
 |----------|-------------------|--------|
-| `tools-1.10.aar` | `org.bitbucket.creativeadvtech:tools:1.10` | `scanmynet-android` `:tools` module |
+| `tools-1.11.aar` | `org.bitbucket.creativeadvtech:tools:1.11` | `scanmynet-android` `:tools` module |
 | `traceroute-1.0.1.aar` | `com.synaptic-tools:traceroute:1.0.1` | rebuilt from upstream sources for 16 KB page alignment |
 
 AARs are served from `android/local-maven-repo/` using standard Maven layout.

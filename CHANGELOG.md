@@ -1,3 +1,40 @@
+## 1.5.0
+
+Both platforms. **Both native binaries are rebuilt in this release** (the bundled Android
+`tools:1.11` and the iOS `ScanMyNet.xcframework`). No API change.
+
+* **Changed (both, bundled SDKs):** the source of the speed test changed. The plan is the same
+  one on Android and iOS as before: the same payload sizes, the same limits, the same arithmetic
+  and decimal Mbps. Don't trend a customer's speed across this upgrade.
+* **Check on Android:** the speed test now sends plain HTTP, so your app has to permit cleartext
+  traffic (step 2 of "Platform setup", "Android" in the README). Router identification already needed
+  it, so an app that followed the README has nothing to do. Without it the scan still finishes,
+  but the report has no speed result.
+* **Nothing to do on iOS:** the speed test needs no `Info.plist` key. It does not go through
+  `URLSession`, so App Transport Security does not apply to it.
+* **Changed (Android, bundled SDK):** `tools:1.11` (was 1.10).
+* **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios`
+  with Xcode 26.6 (Swift 6.3.3). 1.4.1 was built with Xcode 27 and needed Xcode 27 to build an
+  app; this build needs Xcode 26.6 or later.
+
+## 1.4.1
+
+iOS only.
+
+* **Fixed (iOS, bundled SDK):** the router is now pinged in the connection-quality test, so
+  `ReportData.connectionQuality` has the entry with `isSubscriberRouter == true` on iOS as on
+  Android, and its `averagePingTime`, `packetsDropped`, `numPacketsSent`, `pingQuality` and
+  `packetLossQuality` are filled in. The SDK only pinged a host that answered an HTTPS request, and a
+  home router rarely does, so on iOS the router was left out and an app reading the router's ping and
+  packet loss from that entry got nothing. A router that does not answer the ping now reads as 100%
+  packet loss.
+* **Changed (iOS):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios` with Xcode 27
+  (Swift 6.4). **Building an app with this plugin now needs Xcode 27 or later**; Xcode 26 cannot
+  import the framework. No API change.
+* **Fixed (example app):** the example's `Podfile` raises every pod to iOS 15.0, the lowest Xcode 27
+  accepts; pods that still declared 9.0–13.0 failed the build with "Target Integrity". An app of
+  your own may need the same `post_install` lines.
+
 ## 1.4.0
 
 Both platforms. **Pigeon schema 5: both native binaries are rebuilt in this release**

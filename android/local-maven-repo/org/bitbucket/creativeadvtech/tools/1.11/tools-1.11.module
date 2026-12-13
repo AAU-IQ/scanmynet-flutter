@@ -3,7 +3,7 @@
   "component": {
     "group": "org.bitbucket.creativeadvtech",
     "module": "tools",
-    "version": "1.9",
+    "version": "1.11",
     "attributes": {
       "org.gradle.status": "release"
     }
@@ -68,13 +68,13 @@
       ],
       "files": [
         {
-          "name": "tools-1.9.aar",
-          "url": "tools-1.9.aar",
-          "size": 348256,
-          "sha512": "f1df213abb5f567030d726c937a521e9756b7fa2ac194c115e8711a1ebd9a69bb1b78d01dce8a0f453818d79024ad498d9f4d747e7a1e6d84723c9cfde8e276c",
-          "sha256": "47c5f65753fb574b021a017c425e0abd4df912507a020223623b299f680a0897",
-          "sha1": "bc7d5e6dac6778c01e39c0e132c2f97704430246",
-          "md5": "71c7df3537c88afc77ceab343a869666"
+          "name": "tools-1.11.aar",
+          "url": "tools-1.11.aar",
+          "size": 351508,
+          "sha512": "89140b90f2b29aa6085cdedc803178f77110a55441f2b3568e7cd5cfdf189687b759590f69bf2538a870765001c6c56478b1360fbf3816d9037da8a47065c874",
+          "sha256": "f8815a5166e0bc7b4e42e839097bafd1f1328274363bd647ba5bc667b9d3cd5b",
+          "sha1": "f0e53befab160fc577da260acf22c2c15c2c4cb8",
+          "md5": "12066a46da60e95982731508356c679e"
         }
       ]
     },
@@ -181,13 +181,13 @@
       ],
       "files": [
         {
-          "name": "tools-1.9.aar",
-          "url": "tools-1.9.aar",
-          "size": 348256,
-          "sha512": "f1df213abb5f567030d726c937a521e9756b7fa2ac194c115e8711a1ebd9a69bb1b78d01dce8a0f453818d79024ad498d9f4d747e7a1e6d84723c9cfde8e276c",
-          "sha256": "47c5f65753fb574b021a017c425e0abd4df912507a020223623b299f680a0897",
-          "sha1": "bc7d5e6dac6778c01e39c0e132c2f97704430246",
-          "md5": "71c7df3537c88afc77ceab343a869666"
+          "name": "tools-1.11.aar",
+          "url": "tools-1.11.aar",
+          "size": 351508,
+          "sha512": "89140b90f2b29aa6085cdedc803178f77110a55441f2b3568e7cd5cfdf189687b759590f69bf2538a870765001c6c56478b1360fbf3816d9037da8a47065c874",
+          "sha256": "f8815a5166e0bc7b4e42e839097bafd1f1328274363bd647ba5bc667b9d3cd5b",
+          "sha1": "f0e53befab160fc577da260acf22c2c15c2c4cb8",
+          "md5": "12066a46da60e95982731508356c679e"
         }
       ]
     },
@@ -201,13 +201,13 @@
       },
       "files": [
         {
-          "name": "tools-1.9-sources.jar",
-          "url": "tools-1.9-sources.jar",
-          "size": 82555,
-          "sha512": "d93bbe8df1e5601e1b0a9db3d53922e70dcf53663afbdadb69b6df2dc8b027c7eb24452d8e7e95f52dd589de8e1664e0518cefe968fd9c5ad2d1471e7b6a23a6",
-          "sha256": "535a1bc84f20d19d89df8b9ea1b69d6a029e0d1c369708ebfd0465c5a7c3e586",
-          "sha1": "e50d937e527a19c72a926c0edd29903d56ba0887",
-          "md5": "c2aec558beac7d7bea15fa4b01cac873"
+          "name": "tools-1.11-sources.jar",
+          "url": "tools-1.11-sources.jar",
+          "size": 84202,
+          "sha512": "a4882b4341b42e6bb2c1b06cb5aaf2872e6fa0e17f9067b9e14af08f5e19e03e68610b42d3cf08edece0be6f8070d343232b0681e5f56c6f66ccf62f29c533bc",
+          "sha256": "56c060251b330d2b203893b7da73dfff707c84e810cd14ed890ac588be107b2b",
+          "sha1": "6a5dc90cb326d6f5db4315067a507fd6ab5d551c",
+          "md5": "979972c8f0131fd4d308ba29e4611461"
         }
       ]
     }

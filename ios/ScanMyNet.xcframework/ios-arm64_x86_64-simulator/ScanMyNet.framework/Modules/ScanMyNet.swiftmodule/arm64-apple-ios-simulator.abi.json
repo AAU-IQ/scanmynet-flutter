@@ -16635,9 +16635,16 @@
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Models\/QualityResult.swift",
       "kind": "StringLiteral",
-      "offset": 2611,
+      "offset": 3391,
       "length": 7,
       "value": "\"https\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Models\/QualityResult.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3431,
+      "length": 5,
+      "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/frameworks\/SSDP Client\/SSDPDiscovery.swift",
@@ -16831,331 +16838,408 @@
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "StringLiteral",
-      "offset": 1388,
+      "offset": 1291,
+      "length": 32,
+      "value": "\"http:\/\/185.239.19.38:8787\/down\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "StringLiteral",
+      "offset": 1365,
       "length": 30,
-      "value": "\"https:\/\/speed.cloudflare.com\""
+      "value": "\"http:\/\/185.239.19.38:8787\/up\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1713,
+      "offset": 1695,
       "length": 7,
       "value": "100000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1729,
+      "offset": 1711,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1745,
+      "offset": 1727,
       "length": 9,
       "value": "1000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1763,
+      "offset": 1745,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1779,
+      "offset": 1761,
       "length": 10,
       "value": "10000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1798,
+      "offset": 1780,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1822,
+      "offset": 1804,
       "length": 10,
       "value": "25000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1841,
+      "offset": 1823,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1857,
+      "offset": 1839,
       "length": 11,
       "value": "100000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1877,
+      "offset": 1859,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1938,
+      "offset": 1920,
       "length": 7,
       "value": "100000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1954,
+      "offset": 1936,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1970,
+      "offset": 1952,
       "length": 9,
       "value": "1000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 1988,
+      "offset": 1970,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2012,
+      "offset": 1994,
       "length": 10,
       "value": "10000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2031,
+      "offset": 2013,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2047,
+      "offset": 2029,
       "length": 10,
       "value": "25000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2066,
+      "offset": 2048,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2109,
+      "offset": 2091,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "FloatLiteral",
-      "offset": 2225,
+      "offset": 2212,
       "length": 4,
       "value": "10.0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "FloatLiteral",
-      "offset": 2362,
+      "offset": 2354,
       "length": 7,
       "value": "1000.0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2488,
+      "offset": 2480,
       "length": 11,
       "value": "150000000"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2620,
+      "offset": 2612,
       "length": 2,
       "value": "45"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2670,
+      "offset": 2662,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "FloatLiteral",
-      "offset": 2711,
+      "offset": 2703,
       "length": 3,
       "value": "0.9"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "FloatLiteral",
-      "offset": 2750,
+      "offset": 2742,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 2838,
+      "offset": 2830,
       "length": 2,
       "value": "25"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "StringLiteral",
-      "offset": 3182,
+      "offset": 3148,
       "length": 42,
       "value": "\"com.creativeadvtech.scanmynet.speedcheck\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 3463,
+      "offset": 3395,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "BooleanLiteral",
-      "offset": 3583,
+      "offset": 3515,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "Array",
-      "offset": 3670,
+      "offset": 3602,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "Array",
-      "offset": 3717,
+      "offset": 3649,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "Array",
-      "offset": 3762,
+      "offset": 3694,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "Array",
-      "offset": 3805,
+      "offset": 3737,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 3937,
+      "offset": 14194,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 18726,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 18757,
+      "offset": 14225,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "BooleanLiteral",
-      "offset": 18791,
+      "offset": 14259,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "Array",
-      "offset": 18964,
+      "offset": 14432,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 21984,
+      "offset": 17452,
       "length": 2,
       "value": "64"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 21989,
+      "offset": 17457,
       "length": 4,
       "value": "1024"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 22124,
+      "offset": 17592,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "StringLiteral",
-      "offset": 22245,
+      "offset": 17713,
       "length": 10,
       "value": "\"\r\n\r\n\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "StringLiteral",
-      "offset": 22403,
+      "offset": 17871,
       "length": 38,
       "value": "\"com.creativeadvtech.scanmynet.upload\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 22561,
+      "offset": 18029,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "BooleanLiteral",
-      "offset": 22671,
+      "offset": 18139,
       "length": 5,
       "value": "false"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "StringLiteral",
+      "offset": 27121,
+      "length": 10,
+      "value": "\"\r\n\r\n\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "IntegerLiteral",
+      "offset": 27255,
+      "length": 2,
+      "value": "64"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "IntegerLiteral",
+      "offset": 27260,
+      "length": 4,
+      "value": "1024"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "IntegerLiteral",
+      "offset": 27391,
+      "length": 4,
+      "value": "1024"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "IntegerLiteral",
+      "offset": 27398,
+      "length": 4,
+      "value": "1024"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "StringLiteral",
+      "offset": 27554,
+      "length": 40,
+      "value": "\"com.creativeadvtech.scanmynet.download\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "BooleanLiteral",
+      "offset": 27665,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "BooleanLiteral",
+      "offset": 27701,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "IntegerLiteral",
+      "offset": 27816,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "FloatLiteral",
+      "offset": 28084,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
+      "kind": "IntegerLiteral",
+      "offset": 28119,
+      "length": 1,
+      "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
