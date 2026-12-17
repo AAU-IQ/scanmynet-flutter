@@ -97,7 +97,13 @@ These are declared as `s.dependency` lines in `ios/scanmynet_sdk.podspec`
 and resolved from the public CocoaPods trunk during `pod install`, so they are
 **not** bundled. Only the proprietary `ScanMyNet.xcframework` is vendored.
 
-To rebuild `ios/ScanMyNet.xcframework` from the `scanmynet-ios` repo:
+The usual way needs no Mac: on Bitrise, run the `build_sdk` workflow of the
+`scanmynet-ios` app on the branch to bundle. Its artifact,
+`ScanMyNet.xcframework.zip`, holds the folder that replaces
+`ios/ScanMyNet.xcframework` here. Delete the old folder first, so that no file
+of the old build stays behind.
+
+To rebuild `ios/ScanMyNet.xcframework` by hand from the `scanmynet-ios` repo:
 
 ```bash
 # In the scanmynet-ios repo (which has its Pods installed via `pod install`):

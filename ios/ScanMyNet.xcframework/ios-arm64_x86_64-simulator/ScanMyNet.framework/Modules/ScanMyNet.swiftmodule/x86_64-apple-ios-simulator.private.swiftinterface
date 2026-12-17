@@ -20,6 +20,7 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import dnssd
+import os
 public struct SMNBasicConnectivity : Swift.Codable {
   public let ipAssignedViaDHCP: Swift.Bool?
   public let serverConnectivity: [ScanMyNet.SMNServerConnectivityResult]?
@@ -317,7 +318,7 @@ public enum Environment {
   public static func custom(_ baseUrl: Swift.String) -> ScanMyNet.Environment
 }
 public class ScanMyNetConfiguration {
-  public init(apiKey: Swift.String? = nil, requestKey: Swift.String? = nil, appName: Swift.String? = nil, environment: ScanMyNet.Environment, packageSpeedMbps: Swift.Double? = nil, packageKey: Swift.String? = nil)
+  public init(apiKey: Swift.String? = nil, requestKey: Swift.String? = nil, appName: Swift.String? = nil, environment: ScanMyNet.Environment, packageSpeedMbps: Swift.Double? = nil, packageKey: Swift.String? = nil, ontUsername: Swift.String? = nil, ontPassword: Swift.String? = nil, ontHost: Swift.String? = nil)
   @objc deinit
 }
 public protocol ScanMyNetDelegate {
@@ -325,6 +326,7 @@ public protocol ScanMyNetDelegate {
   func scanFinished(reportUrl: Swift.String)
   func scanFinished(reportUrl: Swift.String, report: ScanMyNet.SMNReportPayload?)
   func scanFinished(reportUrl: Swift.String, reportId: Swift.String?, customerId: Swift.String?, report: ScanMyNet.SMNReportPayload?)
+  func scanReportSent(sentReport: Swift.String, response: Swift.String)
   func nextScanStarted(value: Swift.String)
   func scanProgress(value: Swift.Float)
   func scanServiceFailed(type: Swift.String, with error: any Swift.Error)
@@ -336,6 +338,7 @@ public protocol ScanMyNetDelegate {
 extension ScanMyNet.ScanMyNetDelegate {
   public func scanFinished(reportUrl: Swift.String, report: ScanMyNet.SMNReportPayload?)
   public func scanFinished(reportUrl: Swift.String, reportId: Swift.String?, customerId: Swift.String?, report: ScanMyNet.SMNReportPayload?)
+  public func scanReportSent(sentReport: Swift.String, response: Swift.String)
 }
 public enum ScanPreconditionError : Swift.Error, Foundation.LocalizedError, Swift.Equatable {
   case notOnWiFi

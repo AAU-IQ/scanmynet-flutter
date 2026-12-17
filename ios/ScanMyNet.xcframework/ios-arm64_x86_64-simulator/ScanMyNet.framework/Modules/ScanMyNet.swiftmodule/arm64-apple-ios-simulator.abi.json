@@ -13907,7 +13907,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(apiKey:requestKey:appName:environment:packageSpeedMbps:packageKey:)",
+            "printedName": "init(apiKey:requestKey:appName:environment:packageSpeedMbps:packageKey:ontUsername:ontPassword:ontHost:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -13995,11 +13995,56 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:9ScanMyNet0abC13ConfigurationC6apiKey07requestF07appName11environment16packageSpeedMbps0kF0ACSSSg_A2jA11EnvironmentOSdSgAJtcfc",
-            "mangledName": "$s9ScanMyNet0abC13ConfigurationC6apiKey07requestF07appName11environment16packageSpeedMbps0kF0ACSSSg_A2jA11EnvironmentOSdSgAJtcfc",
+            "usr": "s:9ScanMyNet0abC13ConfigurationC6apiKey07requestF07appName11environment16packageSpeedMbps0kF011ontUsername0N8Password0N4HostACSSSg_A2mA11EnvironmentOSdSgA4Mtcfc",
+            "mangledName": "$s9ScanMyNet0abC13ConfigurationC6apiKey07requestF07appName11environment16packageSpeedMbps0kF011ontUsername0N8Password0N4HostACSSSg_A2mA11EnvironmentOSdSgA4Mtcfc",
             "moduleName": "ScanMyNet",
             "declAttributes": [
               "AccessControl"
@@ -14054,15 +14099,15 @@
       },
       {
         "kind": "Import",
-        "name": "Network",
-        "printedName": "Network",
+        "name": "Foundation",
+        "printedName": "Foundation",
         "declKind": "Import",
         "moduleName": "ScanMyNet"
       },
       {
         "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
+        "name": "UIKit",
+        "printedName": "UIKit",
         "declKind": "Import",
         "moduleName": "ScanMyNet"
       },
@@ -14225,6 +14270,42 @@
             "declKind": "Func",
             "usr": "s:9ScanMyNet0abC8DelegateP12scanFinished9reportUrl0G2Id08customerI00G0ySS_SSSgAiA16SMNReportPayloadVSgtF",
             "mangledName": "$s9ScanMyNet0abC8DelegateP12scanFinished9reportUrl0G2Id08customerI00G0ySS_SSSgAiA16SMNReportPayloadVSgtF",
+            "moduleName": "ScanMyNet",
+            "genericSig": "<τ_0_0 where τ_0_0 : ScanMyNet.ScanMyNetDelegate>",
+            "sugared_genericSig": "<Self where Self : ScanMyNet.ScanMyNetDelegate>",
+            "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "scanReportSent",
+            "printedName": "scanReportSent(sentReport:response:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9ScanMyNet0abC8DelegateP14scanReportSent04sentF08responseySS_SStF",
+            "mangledName": "$s9ScanMyNet0abC8DelegateP14scanReportSent04sentF08responseySS_SStF",
             "moduleName": "ScanMyNet",
             "genericSig": "<τ_0_0 where τ_0_0 : ScanMyNet.ScanMyNetDelegate>",
             "sugared_genericSig": "<Self where Self : ScanMyNet.ScanMyNetDelegate>",
@@ -14568,6 +14649,38 @@
             "declKind": "Func",
             "usr": "s:9ScanMyNet0abC8DelegatePAAE12scanFinished9reportUrl0G2Id08customerI00G0ySS_SSSgAiA16SMNReportPayloadVSgtF",
             "mangledName": "$s9ScanMyNet0abC8DelegatePAAE12scanFinished9reportUrl0G2Id08customerI00G0ySS_SSSgAiA16SMNReportPayloadVSgtF",
+            "moduleName": "ScanMyNet",
+            "genericSig": "<τ_0_0 where τ_0_0 : ScanMyNet.ScanMyNetDelegate>",
+            "sugared_genericSig": "<Self where Self : ScanMyNet.ScanMyNetDelegate>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "scanReportSent",
+            "printedName": "scanReportSent(sentReport:response:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9ScanMyNet0abC8DelegatePAAE14scanReportSent04sentF08responseySS_SStF",
+            "mangledName": "$s9ScanMyNet0abC8DelegatePAAE14scanReportSent04sentF08responseySS_SStF",
             "moduleName": "ScanMyNet",
             "genericSig": "<τ_0_0 where τ_0_0 : ScanMyNet.ScanMyNetDelegate>",
             "sugared_genericSig": "<Self where Self : ScanMyNet.ScanMyNetDelegate>",
@@ -15094,7 +15207,8 @@
         "mangledName": "$s9ScanMyNet0abC7ManagerC",
         "moduleName": "ScanMyNet",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -15190,6 +15304,61 @@
         "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "scanmynet_coreFFI",
+        "printedName": "scanmynet_coreFFI",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "CoreLocation",
+        "printedName": "CoreLocation",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet"
+      },
+      {
+        "kind": "Import",
+        "name": "NetworkExtension",
+        "printedName": "NetworkExtension",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet"
+      },
+      {
+        "kind": "Import",
+        "name": "os",
+        "printedName": "os",
+        "declKind": "Import",
+        "moduleName": "ScanMyNet"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
         "declKind": "Import",
         "moduleName": "ScanMyNet"
       }
@@ -16348,70 +16517,70 @@
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "StringLiteral",
-      "offset": 3881,
+      "offset": 3886,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 3973,
+      "offset": 3978,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4880,
+      "offset": 4885,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4916,
+      "offset": 4921,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4944,
+      "offset": 4949,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4966,
+      "offset": 4971,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4992,
+      "offset": 4997,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 5027,
+      "offset": 5032,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 5057,
+      "offset": 5062,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ReportManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 5089,
+      "offset": 5094,
       "length": 5,
       "value": "false"
     },
@@ -16754,14 +16923,14 @@
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNetConfiguration.swift",
       "kind": "FloatLiteral",
-      "offset": 2448,
+      "offset": 3068,
       "length": 9,
       "value": "100000.0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNetConfiguration.swift",
       "kind": "IntegerLiteral",
-      "offset": 3266,
+      "offset": 3886,
       "length": 3,
       "value": "100"
     },
@@ -16838,490 +17007,84 @@
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "StringLiteral",
-      "offset": 1291,
-      "length": 32,
-      "value": "\"http:\/\/185.239.19.38:8787\/down\""
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "StringLiteral",
-      "offset": 1365,
-      "length": 30,
-      "value": "\"http:\/\/185.239.19.38:8787\/up\""
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1695,
-      "length": 7,
-      "value": "100000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1711,
-      "length": 1,
-      "value": "4"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1727,
-      "length": 9,
-      "value": "1000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1745,
-      "length": 1,
-      "value": "4"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1761,
-      "length": 10,
-      "value": "10000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1780,
-      "length": 1,
-      "value": "3"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1804,
-      "length": 10,
-      "value": "25000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1823,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1839,
-      "length": 11,
-      "value": "100000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1859,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1920,
-      "length": 7,
-      "value": "100000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1936,
-      "length": 1,
-      "value": "4"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1952,
-      "length": 9,
-      "value": "1000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1970,
-      "length": 1,
-      "value": "4"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1994,
-      "length": 10,
-      "value": "10000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2013,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2029,
-      "length": 10,
-      "value": "25000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2048,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2091,
-      "length": 2,
-      "value": "20"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "FloatLiteral",
-      "offset": 2212,
-      "length": 4,
-      "value": "10.0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "FloatLiteral",
-      "offset": 2354,
-      "length": 7,
-      "value": "1000.0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2480,
-      "length": 11,
-      "value": "150000000"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2612,
-      "length": 2,
-      "value": "45"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2662,
-      "length": 2,
-      "value": "20"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "FloatLiteral",
-      "offset": 2703,
-      "length": 3,
-      "value": "0.9"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "FloatLiteral",
-      "offset": 2742,
-      "length": 3,
-      "value": "0.5"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2830,
-      "length": 2,
-      "value": "25"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "StringLiteral",
-      "offset": 3148,
+      "offset": 980,
       "length": 42,
       "value": "\"com.creativeadvtech.scanmynet.speedcheck\""
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
       "kind": "IntegerLiteral",
-      "offset": 3395,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "BooleanLiteral",
-      "offset": 3515,
-      "length": 4,
-      "value": "true"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "Array",
-      "offset": 3602,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "Array",
-      "offset": 3649,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "Array",
-      "offset": 3694,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "Array",
-      "offset": 3737,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 14194,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 14225,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "BooleanLiteral",
-      "offset": 14259,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "Array",
-      "offset": 14432,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17452,
-      "length": 2,
-      "value": "64"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17457,
-      "length": 4,
-      "value": "1024"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 17592,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "StringLiteral",
-      "offset": 17713,
-      "length": 10,
-      "value": "\"\r\n\r\n\""
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "StringLiteral",
-      "offset": 17871,
-      "length": 38,
-      "value": "\"com.creativeadvtech.scanmynet.upload\""
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 18029,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "BooleanLiteral",
-      "offset": 18139,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "StringLiteral",
-      "offset": 27121,
-      "length": 10,
-      "value": "\"\r\n\r\n\""
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 27255,
-      "length": 2,
-      "value": "64"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 27260,
-      "length": 4,
-      "value": "1024"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 27391,
-      "length": 4,
-      "value": "1024"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 27398,
-      "length": 4,
-      "value": "1024"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "StringLiteral",
-      "offset": 27554,
-      "length": 40,
-      "value": "\"com.creativeadvtech.scanmynet.download\""
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "BooleanLiteral",
-      "offset": 27665,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "BooleanLiteral",
-      "offset": 27701,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 27816,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "FloatLiteral",
-      "offset": 28084,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/SpeedCheck\/SpeedCheck.swift",
-      "kind": "IntegerLiteral",
-      "offset": 28119,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2754,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2790,
+      "offset": 1188,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 2834,
+      "offset": 3683,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "IntegerLiteral",
-      "offset": 3783,
+      "offset": 3967,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3891,
+      "offset": 4161,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3927,
+      "offset": 4197,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3955,
+      "offset": 4225,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 3977,
+      "offset": 4247,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 4003,
+      "offset": 4273,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 4038,
+      "offset": 4308,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 4068,
+      "offset": 4338,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/ScanMyNet.swift",
       "kind": "BooleanLiteral",
-      "offset": 4100,
+      "offset": 4370,
       "length": 5,
       "value": "false"
     },
@@ -17342,14 +17105,14 @@
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/Additional Data\/InterfaceCounters.swift",
       "kind": "IntegerLiteral",
-      "offset": 519,
+      "offset": 525,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/Additional Data\/InterfaceCounters.swift",
       "kind": "IntegerLiteral",
-      "offset": 548,
+      "offset": 554,
       "length": 1,
       "value": "0"
     },
@@ -17499,6 +17262,391 @@
       "offset": 1967,
       "length": 5,
       "value": "false"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11299,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11336,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11384,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11425,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 14865,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 14916,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "Dictionary",
+      "offset": 15148,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 16648,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 16720,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 16765,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 16821,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 25435,
+      "length": 69,
+      "value": "\"Uniffi callback interface OntListener: handle missing in uniffiFree\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 25749,
+      "length": 70,
+      "value": "\"Uniffi callback interface OntListener: handle missing in uniffiClone\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 28205,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 36301,
+      "length": 70,
+      "value": "\"Uniffi callback interface PlatformHost: handle missing in uniffiFree\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 36617,
+      "length": 71,
+      "value": "\"Uniffi callback interface PlatformHost: handle missing in uniffiClone\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 42638,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 48736,
+      "length": 70,
+      "value": "\"Uniffi callback interface ScanListener: handle missing in uniffiFree\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 49052,
+      "length": 71,
+      "value": "\"Uniffi callback interface ScanListener: handle missing in uniffiClone\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 53363,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 63730,
+      "length": 71,
+      "value": "\"Uniffi callback interface SpeedListener: handle missing in uniffiFree\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 64048,
+      "length": 72,
+      "value": "\"Uniffi callback interface SpeedListener: handle missing in uniffiClone\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 67403,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 109007,
+      "length": 32,
+      "value": "\"http:\/\/185.239.19.38:8787\/down\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "StringLiteral",
+      "offset": 109145,
+      "length": 30,
+      "value": "\"http:\/\/185.239.19.38:8787\/up\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 153202,
+      "length": 2,
+      "value": "30"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 153558,
+      "length": 5,
+      "value": "46771"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 153693,
+      "length": 5,
+      "value": "11123"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 153822,
+      "length": 5,
+      "value": "15459"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 153957,
+      "length": 5,
+      "value": "20146"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154104,
+      "length": 4,
+      "value": "7305"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154248,
+      "length": 5,
+      "value": "16978"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154391,
+      "length": 5,
+      "value": "37902"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154539,
+      "length": 5,
+      "value": "53960"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154687,
+      "length": 5,
+      "value": "32677"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154832,
+      "length": 5,
+      "value": "56539"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 154977,
+      "length": 5,
+      "value": "51810"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155128,
+      "length": 5,
+      "value": "58715"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155267,
+      "length": 5,
+      "value": "53063"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155419,
+      "length": 5,
+      "value": "38021"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155564,
+      "length": 5,
+      "value": "19815"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155708,
+      "length": 5,
+      "value": "38017"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 155862,
+      "length": 5,
+      "value": "22084"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156019,
+      "length": 5,
+      "value": "28267"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156166,
+      "length": 5,
+      "value": "50487"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156316,
+      "length": 4,
+      "value": "1125"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156462,
+      "length": 5,
+      "value": "61116"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156606,
+      "length": 5,
+      "value": "18831"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156743,
+      "length": 5,
+      "value": "29073"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 156884,
+      "length": 5,
+      "value": "16472"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 157020,
+      "length": 4,
+      "value": "2536"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Core\/ScanMyNetCore.swift",
+      "kind": "IntegerLiteral",
+      "offset": 157158,
+      "length": 5,
+      "value": "52690"
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/Core Platform\/IOSPlatformHost.swift",
+      "kind": "StringLiteral",
+      "offset": 498,
+      "length": 31,
+      "value": "\"com.creativeadvtech.scanmynet\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/Core Platform\/IOSPlatformHost.swift",
+      "kind": "StringLiteral",
+      "offset": 541,
+      "length": 6,
+      "value": "\"core\""
+    },
+    {
+      "filePath": "\/Users\/vagrant\/git\/ScanMyNet\/Services\/Core Platform\/IOSPlatformHost.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4545,
+      "length": 1,
+      "value": "0"
     }
   ]
 }

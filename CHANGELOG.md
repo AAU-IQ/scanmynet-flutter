@@ -1,13 +1,22 @@
 ## Unreleased
 
-Android only so far. The version number is set when this is released.
+Both platforms. **Both native binaries are rebuilt.** The version number is set when this is
+released.
 
-* **Changed (Android, bundled SDK):** `tools:1.12` (was 1.11). The scan now runs in a shared
-  measurement engine, bundled as a second AAR, `scanmynet-core:0.3.0`. Your Gradle files need no
+* **Changed (both, bundled SDKs):** the scan now runs in one shared measurement engine on Android
+  and on iOS, so both make the same report from the same code.
+
+* **Changed (Android, bundled SDK):** `tools:1.12` (was 1.11). The engine is bundled as a second
+  AAR, `scanmynet-core:0.3.0`. Your Gradle files need no
   change: the plugin's own Maven folder serves both. The engine has native code for `arm64-v8a`,
   `armeabi-v7a` and `x86_64`, so your app grows by a few MB.
 * **Fixed (Android, bundled SDK):** the Wi-Fi congestion step no longer fails when Android has no
   saved list of nearby networks. The SDK asks Android for one scan and waits up to 8 seconds.
+* **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios` with
+  Xcode 26.6 (Swift 6.3.3). The engine is inside the framework, which grows from about 1 MB to
+  about 7 MB for a device. Its pods are the same three, so your `Podfile` needs no change.
+* **Fixed (iOS, bundled SDK):** on the dev environment the report link pointed at an address that
+  no longer exists.
 * **Added:** `ScanStep.ontReading`. No scan started from Dart reports it yet, as the plugin has no
   option for the login that step needs. If you `switch` over every `ScanStep`, add a case for it.
 * **Pigeon schema 6** (was 5), for the new step.
