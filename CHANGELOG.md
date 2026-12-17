@@ -5,7 +5,7 @@ Android only so far. The version number is set when this is released.
 * **Changed (Android, bundled SDK):** `tools:1.12` (was 1.11). The scan now runs in a shared
   measurement engine, bundled as a second AAR, `scanmynet-core:0.3.0`. Your Gradle files need no
   change: the plugin's own Maven folder serves both. The engine has native code for `arm64-v8a`,
-  `armeabi-v7a`, `x86` and `x86_64`, so your app grows by a few MB.
+  `armeabi-v7a` and `x86_64`, so your app grows by a few MB.
 * **Fixed (Android, bundled SDK):** the Wi-Fi congestion step no longer fails when Android has no
   saved list of nearby networks. The SDK asks Android for one scan and waits up to 8 seconds.
 * **Added:** `ScanStep.ontReading`. No scan started from Dart reports it yet, as the plugin has no
