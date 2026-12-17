@@ -25,7 +25,7 @@ final class ScanHostApiImpl: NSObject, ScanHostApi {
   private var lastPercent: Double = 0
 
   /// Must match `.schemaVersion` in Dart.
-  private static let schemaVersion: Int64 = 5
+  private static let schemaVersion: Int64 = 6
 
   init(flutterApi: ScanFlutterApi) {
     self.flutterApi = flutterApi

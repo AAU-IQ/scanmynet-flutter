@@ -548,7 +548,8 @@ identifiers. Unrecognised values resolve to `unknown` rather than throwing.
 
 | Artifact | Maven coordinates | Source |
 |----------|-------------------|--------|
-| `tools-1.11.aar` | `org.bitbucket.creativeadvtech:tools:1.11` | `scanmynet-android` `:tools` module |
+| `tools-1.12.aar` | `org.bitbucket.creativeadvtech:tools:1.12` | `scanmynet-android` `:tools` module |
+| `scanmynet-core-0.3.0.aar` | `com.creative:scanmynet-core:0.3.0` | `scanmynet-core`, the measurement engine `tools` runs the scan with |
 | `traceroute-1.0.1.aar` | `com.synaptic-tools:traceroute:1.0.1` | rebuilt from upstream sources for 16 KB page alignment |
 
 AARs are served from `android/local-maven-repo/` using standard Maven layout.

@@ -167,12 +167,13 @@ class ScanHostApiImpl(
         NetworkScanStep.WIFI_DISCOVERY -> ScanStep.WIFI_DISCOVERY
         NetworkScanStep.CONNECTION_QUALITY_TEST -> ScanStep.CONNECTION_QUALITY_TEST
         NetworkScanStep.LAN_DISCOVERY -> ScanStep.LAN_DISCOVERY
+        NetworkScanStep.ONT_READING -> ScanStep.ONT_READING
         NetworkScanStep.ADDITIONAL_DATA -> ScanStep.ADDITIONAL_DATA
         NetworkScanStep.RESULT_SUBMISSION -> ScanStep.RESULT_SUBMISSION
     }
 
     companion object {
         /** Must match `.schemaVersion` in Dart. */
-        const val SCHEMA_VERSION = 5L
+        const val SCHEMA_VERSION = 6L
     }
 }

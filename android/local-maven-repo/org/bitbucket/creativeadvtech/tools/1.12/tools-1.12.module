@@ -3,7 +3,7 @@
   "component": {
     "group": "org.bitbucket.creativeadvtech",
     "module": "tools",
-    "version": "1.11",
+    "version": "1.12",
     "attributes": {
       "org.gradle.status": "release"
     }
@@ -68,13 +68,13 @@
       ],
       "files": [
         {
-          "name": "tools-1.11.aar",
-          "url": "tools-1.11.aar",
-          "size": 351508,
-          "sha512": "89140b90f2b29aa6085cdedc803178f77110a55441f2b3568e7cd5cfdf189687b759590f69bf2538a870765001c6c56478b1360fbf3816d9037da8a47065c874",
-          "sha256": "f8815a5166e0bc7b4e42e839097bafd1f1328274363bd647ba5bc667b9d3cd5b",
-          "sha1": "f0e53befab160fc577da260acf22c2c15c2c4cb8",
-          "md5": "12066a46da60e95982731508356c679e"
+          "name": "tools-1.12.aar",
+          "url": "tools-1.12.aar",
+          "size": 333188,
+          "sha512": "7ed10079c6933490a640c5336e54d2aae2c242f668e24e9303be185dbc0bb3c9308f6abf80e9f914fe38f9212aea5ca94a70412a6bf11f95ea2470478a6a6dc4",
+          "sha256": "7c7f44c02fe70b9e8d4a8135977b15dc242ebab777f9d971d1fc4ca762b065f7",
+          "sha1": "712cd6afd5d14c62c651098c80e1e7dbe05a263f",
+          "md5": "0b4c40addf1525ff6a5af2fd6f2d65ab"
         }
       ]
     },
@@ -137,6 +137,13 @@
           }
         },
         {
+          "group": "com.creative",
+          "module": "scanmynet-core",
+          "version": {
+            "requires": "0.3.0"
+          }
+        },
+        {
           "group": "com.squareup.retrofit2",
           "module": "converter-gson",
           "version": {
@@ -181,13 +188,13 @@
       ],
       "files": [
         {
-          "name": "tools-1.11.aar",
-          "url": "tools-1.11.aar",
-          "size": 351508,
-          "sha512": "89140b90f2b29aa6085cdedc803178f77110a55441f2b3568e7cd5cfdf189687b759590f69bf2538a870765001c6c56478b1360fbf3816d9037da8a47065c874",
-          "sha256": "f8815a5166e0bc7b4e42e839097bafd1f1328274363bd647ba5bc667b9d3cd5b",
-          "sha1": "f0e53befab160fc577da260acf22c2c15c2c4cb8",
-          "md5": "12066a46da60e95982731508356c679e"
+          "name": "tools-1.12.aar",
+          "url": "tools-1.12.aar",
+          "size": 333188,
+          "sha512": "7ed10079c6933490a640c5336e54d2aae2c242f668e24e9303be185dbc0bb3c9308f6abf80e9f914fe38f9212aea5ca94a70412a6bf11f95ea2470478a6a6dc4",
+          "sha256": "7c7f44c02fe70b9e8d4a8135977b15dc242ebab777f9d971d1fc4ca762b065f7",
+          "sha1": "712cd6afd5d14c62c651098c80e1e7dbe05a263f",
+          "md5": "0b4c40addf1525ff6a5af2fd6f2d65ab"
         }
       ]
     },
@@ -201,13 +208,13 @@
       },
       "files": [
         {
-          "name": "tools-1.11-sources.jar",
-          "url": "tools-1.11-sources.jar",
-          "size": 84202,
-          "sha512": "a4882b4341b42e6bb2c1b06cb5aaf2872e6fa0e17f9067b9e14af08f5e19e03e68610b42d3cf08edece0be6f8070d343232b0681e5f56c6f66ccf62f29c533bc",
-          "sha256": "56c060251b330d2b203893b7da73dfff707c84e810cd14ed890ac588be107b2b",
-          "sha1": "6a5dc90cb326d6f5db4315067a507fd6ab5d551c",
-          "md5": "979972c8f0131fd4d308ba29e4611461"
+          "name": "tools-1.12-sources.jar",
+          "url": "tools-1.12-sources.jar",
+          "size": 88899,
+          "sha512": "fe3099da2f94ba5aa7ce5d9ea62586fd18fe8f9330b908ab1ebac32fd64510f763a44eb502899ef1b023991042c0233deb2cb4b014928e40ffaad9fafde657fa",
+          "sha256": "59a6f9f36fc5016a7611f79f376e531c73a1ffc325e322910807b18198b395e5",
+          "sha1": "c0ee2ab6d1430edace659ba519f3b0a83fa5e0cf",
+          "md5": "bdbcfc22a61b94c4d109bf4890d6528a"
         }
       ]
     }

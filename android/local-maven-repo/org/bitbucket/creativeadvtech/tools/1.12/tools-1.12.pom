@@ -9,7 +9,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.bitbucket.creativeadvtech</groupId>
   <artifactId>tools</artifactId>
-  <version>1.11</version>
+  <version>1.12</version>
   <packaging>aar</packaging>
   <dependencies>
     <dependency>
@@ -88,6 +88,12 @@
       <groupId>com.github.stealthcopter</groupId>
       <artifactId>AndroidNetworkTools</artifactId>
       <version>0.4.5.3</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.creative</groupId>
+      <artifactId>scanmynet-core</artifactId>
+      <version>0.3.0</version>
       <scope>runtime</scope>
     </dependency>
   </dependencies>

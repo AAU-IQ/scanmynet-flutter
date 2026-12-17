@@ -1,0 +1,136 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.creative",
+    "module": "scanmynet-core",
+    "version": "0.3.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.3.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "net.java.dev.jna",
+          "module": "jna",
+          "version": {
+            "requires": "5.17.0"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ],
+          "thirdPartyCompatibility": {
+            "artifactSelector": {
+              "name": "jna",
+              "type": "aar",
+              "extension": "aar"
+            }
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "scanmynet-core-0.3.0.aar",
+          "url": "scanmynet-core-0.3.0.aar",
+          "size": 4207976,
+          "sha512": "885724ecd9c9dcfd62dde81db54361301cbaf700b0e9086fe6f972cd4e10edf79380d1126655d9677d67f40bc6daf41079d3b6b3d2a121ac19e99be58f1d76a9",
+          "sha256": "af0b3bdf1fb02d79d2b7fe6692b745b4ac560324765e2da703ee28276725064c",
+          "sha1": "7fcdb028171f5cc92efd47fb3ea7e39be48645a3",
+          "md5": "81dfdd4bbdd52bfd00cd590a2f3cf33f"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.java.dev.jna",
+          "module": "jna",
+          "version": {
+            "requires": "5.17.0"
+          },
+          "excludes": [
+            {
+              "group": "*",
+              "module": "*"
+            }
+          ],
+          "thirdPartyCompatibility": {
+            "artifactSelector": {
+              "name": "jna",
+              "type": "aar",
+              "extension": "aar"
+            }
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "scanmynet-core-0.3.0.aar",
+          "url": "scanmynet-core-0.3.0.aar",
+          "size": 4207976,
+          "sha512": "885724ecd9c9dcfd62dde81db54361301cbaf700b0e9086fe6f972cd4e10edf79380d1126655d9677d67f40bc6daf41079d3b6b3d2a121ac19e99be58f1d76a9",
+          "sha256": "af0b3bdf1fb02d79d2b7fe6692b745b4ac560324765e2da703ee28276725064c",
+          "sha1": "7fcdb028171f5cc92efd47fb3ea7e39be48645a3",
+          "md5": "81dfdd4bbdd52bfd00cd590a2f3cf33f"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "scanmynet-core-0.3.0-sources.jar",
+          "url": "scanmynet-core-0.3.0-sources.jar",
+          "size": 27724,
+          "sha512": "810e97945b7974f82ba5a5acbb7ff674055ccbd0321d309afc47ae4a63b2227af404ac62e8da643ba83d528778b6743e6af145653f410bee6fc68b3fe55a2386",
+          "sha256": "2692d08eaf5dc4f93b575dadfa02ed1c3476f1bec47b2999f804dcd3db031491",
+          "sha1": "663192d27ede3862f66d6c107ff4cebff9c6de40",
+          "md5": "ae520fea1aecc3e57791981a6c306719"
+        }
+      ]
+    }
+  ]
+}

@@ -227,7 +227,7 @@ enum class ScanEnvironment(val raw: Int) {
 }
 
 /**
- * Android `NetworkScanStep` — 13 values in source declaration order.
+ * Android `NetworkScanStep`, in the order the steps run, but for the one added last.
  * iOS has no equivalent enum (it emits a free-text stage label string), so on
  * iOS [ScanProgress.currentStep]/[nextStep] are null and [label] is set.
  */
@@ -244,7 +244,13 @@ enum class ScanStep(val raw: Int) {
   CONNECTION_QUALITY_TEST(9),
   LAN_DISCOVERY(10),
   ADDITIONAL_DATA(11),
-  RESULT_SUBMISSION(12);
+  RESULT_SUBMISSION(12),
+  /**
+   * Reading the fibre box (ONT). It runs only when the scan is given a login for it, and this
+   * plugin has no option for one yet, so no scan started from Dart reports this step.
+   * Last in the list: the codec sends a step by its position, so the others keep theirs.
+   */
+  ONT_READING(13);
 
   companion object {
     fun ofRaw(raw: Int): ScanStep? {

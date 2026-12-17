@@ -69,6 +69,15 @@ Finally, rebuild a consuming app (`flutter build apk --debug`) before
 committing. Resolution failures here surface in the consumer, not in this
 package's own analysis.
 
+### `scanmynet-core`
+
+`com.creative:scanmynet-core` is the measurement engine, a dependency in the
+`tools` POM. The publish above does **not** bring it across: it writes only
+`tools`. Copy its whole folder, checksums and `maven-metadata.xml` included,
+from `scanmynet-android/local-maven-repo/com/creative/` into
+`android/local-maven-repo/com/creative/`, and delete the version it replaces.
+The version must be the one the `tools` POM names.
+
 ### `traceroute`
 
 `com.synaptic-tools:traceroute` is a transitive dependency declared in the
