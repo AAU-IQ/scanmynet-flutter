@@ -65,3 +65,6 @@ Thumbs.db
 # Transient iOS framework staging area — used only to inspect/verify a Bitrise
 # build_sdk artifact before copying it into ios/. Not part of the package.
 ios_sdk_ignore_for_github_for_test_and_check_only/
+
+# The measurement engine for iOS: downloaded by ios/scanmynet_sdk.podspec, never committed.
+/ios/ScanMyNetCore.xcframework/

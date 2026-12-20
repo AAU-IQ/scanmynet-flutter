@@ -1,5 +1,5 @@
-# The bundled ScanMyNet.xcframework needs iOS 15. Left unset, CocoaPods falls
-# back to Flutter's default (13.0) and refuses to install scanmynet_sdk.
+# scanmynet_sdk needs iOS 15. Left unset, CocoaPods falls back to Flutter's
+# default (13.0) and refuses to install it.
 platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
@@ -37,14 +37,6 @@ target 'Runner' do
   end
 end
 
-# The bundled ScanMyNet.xcframework was compiled with library evolution
-# (BUILD_LIBRARY_FOR_DISTRIBUTION=YES) against these Swift dependencies. Flutter's
-# default CocoaPods build compiles them WITHOUT library evolution, which strips
-# the resilient witness symbols ScanMyNet links against and crashes the app at
-# launch with a dyld "Symbol not found" error. Rebuild them the same way to match
-# the framework's ABI. (Mirrors the post_install in scanmynet-ios/Podfile.)
-SCANMYNET_LIBRARY_EVOLUTION_PODS = %w[Alamofire XMLCoder BlueSocket].freeze
-
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
@@ -59,13 +51,6 @@ post_install do |installer|
         defs << macro unless defs.include?(macro)
       end
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = defs
-
-      # The bundled ScanMyNet.xcframework was compiled with library evolution
-      # against these Swift deps; rebuild them the same way or the app crashes at
-      # launch with a dyld "Symbol not found" error (see README "iOS setup").
-      if SCANMYNET_LIBRARY_EVOLUTION_PODS.include?(target.name)
-        config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
-      end
 
       # Xcode 27 supports iOS 15.0 and up only, and fails the build ("Target
       # Integrity") on any pod that still declares an older minimum (9.0-13.0).

@@ -1,7 +1,6 @@
 import Foundation
-import ScanMyNet
 
-/// Maps the native `ScanMyNet` SDK's `SMN*` report models onto the Pigeon report
+/// Maps the `SMN*` models of the backend's answer (`Host/Response`) onto the Pigeon report
 /// types (`ReportData` and its sections).
 ///
 /// This is the iOS counterpart of the Android `ReportMapper.kt`; both feed the

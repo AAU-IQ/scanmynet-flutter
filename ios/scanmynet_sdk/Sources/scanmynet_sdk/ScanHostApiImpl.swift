@@ -1,9 +1,8 @@
 import Foundation
-import ScanMyNet
 
-/// Bridges the Pigeon `ScanHostApi` (Dart -> native) onto the RouteThis
-/// `ScanMyNet` SDK (`ScanMyNetManager` / `ScanMyNetDelegate`), and forwards the
-/// SDK's delegate callbacks back to Dart through `flutterApi`.
+/// Bridges the Pigeon `ScanHostApi` (Dart -> native) onto `ScanMyNetManager`,
+/// which runs the scan in the shared engine, and forwards its delegate
+/// callbacks back to Dart through `flutterApi`.
 ///
 /// Threading: the SDK drives its services off background queues, so delegate
 /// callbacks may arrive on any thread — but the Pigeon channel must be invoked
