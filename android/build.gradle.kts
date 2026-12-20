@@ -69,7 +69,7 @@ dependencies {
     // The shared measurement engine, from Maven Central. It does every test of a scan and builds
     // and sends the report; the Kotlin under com.creative.tools only answers what Android alone
     // knows (Wi-Fi, location, traffic counters) and reads the backend's answer.
-    implementation("io.github.aau-iq:scanmynet-core:0.3.1-beta.1")
+    implementation("io.github.aau-iq:scanmynet-core:0.3.1-beta.2")
 
     // What that Kotlin host code needs. All of it is on Google's Maven repository or Maven
     // Central, which every Flutter app's Android build already has.

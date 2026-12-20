@@ -132,6 +132,7 @@ class ScanHostApiImpl(
         nextStep = nextStep.toPigeon(),
         label = null,
         durationMs = duration,
+        skippedReason = skippedReason,
     )
 
     private fun ReportResponseDto.toPigeon(result: NetworkScanResult?) = ScanResult(
@@ -174,6 +175,6 @@ class ScanHostApiImpl(
 
     companion object {
         /** Must match `.schemaVersion` in Dart. */
-        const val SCHEMA_VERSION = 6L
+        const val SCHEMA_VERSION = 7L
     }
 }

@@ -215,6 +215,7 @@ class ScanProgress {
     this.nextStep,
     this.label,
     this.durationMs,
+    this.skippedReason,
   });
 
   /// 0..100. Native normalizes to this range.
@@ -235,6 +236,11 @@ class ScanProgress {
 
   /// Android `NetworkScanProgress.duration` (ms). Null on iOS.
   int? durationMs;
+
+  /// Set when the step that just ended ran but had nothing to report, and says why in English.
+  /// Today only the router step sets it: the router keeps UPnP off, so its make and model are
+  /// not known. This is not an error and no [ScanError] comes with it. Null otherwise.
+  String? skippedReason;
 }
 
 /// Terminal success. Android `ReportResponseDto.data`; iOS

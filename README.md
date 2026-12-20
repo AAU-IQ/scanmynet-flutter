@@ -95,12 +95,12 @@ later is backed up by default.
 ### iOS
 
 The plugin needs no line in your `Podfile` beyond the deployment target. On the
-first `pod install`, its podspec downloads the measurement engine
-(`ScanMyNetCore.xcframework`, about 38 MB as a zip) from its public GitHub
-release, checks the file's SHA-256 and unpacks it into the plugin's `ios/`
-folder. Later installs reuse it. The machine that runs `pod install` therefore
-needs internet access to `github.com` once, and `curl` and `unzip`, which macOS
-has.
+first `pod install`, its podspec downloads the measurement engine from its
+public GitHub release: the compiled engine (`ScanMyNetCore.xcframework`, about
+38 MB as a zip) and its Swift interface. It checks the SHA-256 of both and saves
+them inside the plugin's `ios/` folder. Later installs reuse them. The machine
+that runs `pod install` therefore needs internet access to `github.com` once,
+and `curl` and `unzip`, which macOS has.
 
 The plugin uses no other pod.
 
@@ -536,7 +536,7 @@ identifiers. Unrecognised values resolve to `unknown` rather than throwing.
 
 | Artifact | Maven coordinates | Where it comes from |
 |----------|-------------------|---------------------|
-| the measurement engine | `io.github.aau-iq:scanmynet-core:0.3.1-beta.1` | Maven Central, published from `scanmynet-core` |
+| the measurement engine | `io.github.aau-iq:scanmynet-core:0.3.1-beta.2` | Maven Central, published from `scanmynet-core` |
 
 The engine runs every test of a scan and builds and sends the report. The Kotlin
 under `android/src/main/kotlin/com/creative/tools/` is the small host it needs:
@@ -549,13 +549,14 @@ newer engine.
 
 | Artifact | Where it comes from |
 |----------|---------------------|
-| `ScanMyNetCore.xcframework` `0.3.1-beta.1` | a GitHub release of `AAU-IQ/scanmynet-artifacts`, published from `scanmynet-core`; downloaded by `ios/scanmynet_sdk.podspec` |
+| `ScanMyNetCore.xcframework` `0.3.1-beta.2` | a GitHub release of `AAU-IQ/scanmynet-artifacts`, published from `scanmynet-core`; downloaded by `ios/scanmynet_sdk.podspec` |
 
 It is the same engine as on Android. The Swift under
 `ios/scanmynet_sdk/Sources/scanmynet_sdk/Host/` is the small host it needs: it
 answers what only iOS knows (the Wi-Fi link, location, traffic counters, the
 default gateway), runs the checks before a scan and reads the backend's answer.
-`Core/ScanMyNetCore.swift` is the engine's generated Swift interface. See
+`Core/ScanMyNetCore.swift`, the engine's generated Swift interface, is downloaded
+with the engine and is not in this repo. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for how to move to a newer engine.
 
 ## See also

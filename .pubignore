@@ -12,3 +12,4 @@ build/
 
 # The measurement engine for iOS: the podspec downloads it on the first `pod install`.
 ios/ScanMyNetCore.xcframework/
+ios/scanmynet_sdk/Sources/scanmynet_sdk/Core/ScanMyNetCore.swift

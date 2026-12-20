@@ -28,6 +28,9 @@ public protocol ScanMyNetDelegate {
     func nextScanStarted(value: String)
     func scanProgress(value: Float)
     func scanServiceFailed(type: String, with error: Error)
+    /// A step ran but had nothing to report, and `reason` says why in English. Not a failure:
+    /// `scanServiceFailed` is not called for it. Defaulted, so an app may ignore it.
+    func scanStepSkipped(type: String, reason: String)
     func scanFailed(with error: Error, response: String)
     func scanCanceled()
 
@@ -45,6 +48,8 @@ public extension ScanMyNetDelegate {
     }
 
     func scanReportSent(sentReport: String, response: String) {}
+
+    func scanStepSkipped(type: String, reason: String) {}
 }
 
 /// Why a scan was refused before it started.
@@ -164,6 +169,9 @@ public class ScanMyNetManager {
         let log = "\(progress.step.desc)\nTest Done\nduration: \(String(format: "%.2f", Double(progress.stepDurationMs) / 1000))s; progress: \(String(format: "%.2f", progress.fraction * 100))"
         delegate?.serviceTriggered(log: log)
         delegate?.scanProgress(value: progress.fraction * 100)
+        if let reason = progress.skippedReason {
+            delegate?.scanStepSkipped(type: progress.step.desc, reason: reason)
+        }
         if let next = progress.nextStep {
             delegate?.nextScanStarted(value: "Working on \(next.desc) ...")
         }

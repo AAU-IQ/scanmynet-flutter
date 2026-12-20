@@ -24,7 +24,7 @@ final class ScanHostApiImpl: NSObject, ScanHostApi {
   private var lastPercent: Double = 0
 
   /// Must match `.schemaVersion` in Dart.
-  private static let schemaVersion: Int64 = 6
+  private static let schemaVersion: Int64 = 7
 
   init(flutterApi: ScanFlutterApi) {
     self.flutterApi = flutterApi
@@ -124,6 +124,11 @@ extension ScanHostApiImpl: ScanMyNetDelegate {
 
   func nextScanStarted(value: String) {
     let progress = ScanProgress(percent: lastPercent, label: value)
+    onMain { self.flutterApi.onProgress(progress: progress) { _ in } }
+  }
+
+  func scanStepSkipped(type: String, reason: String) {
+    let progress = ScanProgress(percent: lastPercent, label: type, skippedReason: reason)
     onMain { self.flutterApi.onProgress(progress: progress) { _ in } }
   }
 

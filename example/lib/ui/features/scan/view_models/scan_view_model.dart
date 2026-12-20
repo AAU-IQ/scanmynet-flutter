@@ -202,6 +202,8 @@ class ScanViewModel extends ChangeNotifier {
         if (!_state.isRunning) break;
         final detail = progress.currentStep?.name ?? progress.label ?? '';
         _log('· ${progress.percent.toStringAsFixed(0)}% $detail'.trimRight());
+        final skippedReason = progress.skippedReason;
+        if (skippedReason != null) _log('↷ skipped: $skippedReason');
         _emit(
           _state.copyWith(
             phase: ScanPhase.running,

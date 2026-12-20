@@ -210,6 +210,7 @@ class NetworkScan internal constructor(
                 currentStep = current,
                 nextStep = progress.nextStep?.toSdkStep() ?: NetworkScanStep.RESULT_SUBMISSION,
                 duration = progress.stepDurationMs.toLong(),
+                skippedReason = progress.skippedReason,
             )
         )
     }

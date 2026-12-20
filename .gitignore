@@ -68,3 +68,4 @@ ios_sdk_ignore_for_github_for_test_and_check_only/
 
 # The measurement engine for iOS: downloaded by ios/scanmynet_sdk.podspec, never committed.
 /ios/ScanMyNetCore.xcframework/
+/ios/scanmynet_sdk/Sources/scanmynet_sdk/Core/ScanMyNetCore.swift

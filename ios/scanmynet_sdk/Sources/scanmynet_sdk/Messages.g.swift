@@ -405,6 +405,10 @@ struct ScanProgress: Hashable {
   var label: String? = nil
   /// Android `NetworkScanProgress.duration` (ms). Null on iOS.
   var durationMs: Int64? = nil
+  /// Set when the step that just ended ran but had nothing to report, and says why in English.
+  /// Today only the router step sets it: the router keeps UPnP off, so its make and model are
+  /// not known. This is not an error and no [ScanError] comes with it. Null otherwise.
+  var skippedReason: String? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -414,13 +418,15 @@ struct ScanProgress: Hashable {
     let nextStep: ScanStep? = nilOrValue(pigeonVar_list[2])
     let label: String? = nilOrValue(pigeonVar_list[3])
     let durationMs: Int64? = nilOrValue(pigeonVar_list[4])
+    let skippedReason: String? = nilOrValue(pigeonVar_list[5])
 
     return ScanProgress(
       percent: percent,
       currentStep: currentStep,
       nextStep: nextStep,
       label: label,
-      durationMs: durationMs
+      durationMs: durationMs,
+      skippedReason: skippedReason
     )
   }
   func toList() -> [Any?] {
@@ -430,13 +436,14 @@ struct ScanProgress: Hashable {
       nextStep,
       label,
       durationMs,
+      skippedReason,
     ]
   }
   static func == (lhs: ScanProgress, rhs: ScanProgress) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return deepEqualsMessages(lhs.percent, rhs.percent) && deepEqualsMessages(lhs.currentStep, rhs.currentStep) && deepEqualsMessages(lhs.nextStep, rhs.nextStep) && deepEqualsMessages(lhs.label, rhs.label) && deepEqualsMessages(lhs.durationMs, rhs.durationMs)
+    return deepEqualsMessages(lhs.percent, rhs.percent) && deepEqualsMessages(lhs.currentStep, rhs.currentStep) && deepEqualsMessages(lhs.nextStep, rhs.nextStep) && deepEqualsMessages(lhs.label, rhs.label) && deepEqualsMessages(lhs.durationMs, rhs.durationMs) && deepEqualsMessages(lhs.skippedReason, rhs.skippedReason)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -446,6 +453,7 @@ struct ScanProgress: Hashable {
     deepHashMessages(value: nextStep, hasher: &hasher)
     deepHashMessages(value: label, hasher: &hasher)
     deepHashMessages(value: durationMs, hasher: &hasher)
+    deepHashMessages(value: skippedReason, hasher: &hasher)
   }
 }
 
