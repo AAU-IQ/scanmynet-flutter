@@ -4,8 +4,8 @@
 
 ```
 scanmynet_sdk/
-├── android/local-maven-repo/   ← private AARs as a local Maven repo
-├── android/build.gradle.kts
+├── android/build.gradle.kts    ← names the engine version (Maven Central)
+├── android/src/main/kotlin/com/creative/tools/   ← Android host code for the engine
 ├── ios/ScanMyNet.xcframework/   ← prebuilt native iOS SDK (vendored binary)
 ├── ios/scanmynet_sdk.podspec    ← vendors the xcframework + its CocoaPods deps
 ├── lib/                        ← Dart/Flutter plugin code
@@ -16,8 +16,7 @@ scanmynet_sdk/
 The plugin is self-contained. New developers only need this one repo.
 
 The iOS integration uses CocoaPods only (no Swift Package Manager). The native
-SDK ships as the bundled `ios/ScanMyNet.xcframework` — the iOS counterpart of the
-Android `tools` AAR.
+SDK ships as the bundled `ios/ScanMyNet.xcframework`.
 
 ## First-time setup
 
@@ -34,60 +33,24 @@ cd example
 fvm flutter build apk --release "--dart-define=SMN_API_KEY=<api-key>"
 ```
 
-## Updating the bundled AARs
+## Updating the measurement engine (Android)
 
-The private AARs live in `android/local-maven-repo/` in standard Maven layout —
-not just the `.aar` files but a `.pom`, a `.module`, four checksums per file,
-and a `maven-metadata.xml` listing every version. Hand-copying an AAR leaves
-all of those stale, and Gradle then either rejects the artifact or silently
-resolves the previous version.
-
-So publish into this directory rather than copying into it. `:tools` has a
-`bundled` Maven repository for exactly that:
-
-```bash
-# In the scanmynet-android repo, after bumping `version` in tools/build.gradle:
-./gradlew :tools:publishReleasePublicationToBundledRepository     -PbundledRepoDir=/absolute/path/to/scanmynet_sdk/android/local-maven-repo
-```
-
-That writes the new version directory, its checksums, and an updated
-`maven-metadata.xml`. Then point the plugin at it:
+The Android side has no bundled binaries. The engine is one line in
+`android/build.gradle.kts`:
 
 ```kotlin
-// android/build.gradle.kts
-implementation("org.bitbucket.creativeadvtech:tools:X.Y")
+implementation("io.github.aau-iq:scanmynet-core:X.Y.Z")
 ```
 
-Delete the superseded version directory in the same commit — the plugin
-resolves exactly one version, and every other one is dead weight shipped to
-every consumer. Then delete `tools/maven-metadata.xml*` and publish again.
-Re-running the publish alone is not enough: Gradle merges into the existing
-`maven-metadata.xml` rather than rewriting it, so it keeps advertising the
-version you just deleted.
+Gradle downloads it from Maven Central. A tag on `scanmynet-core` publishes a
+new version there. After changing the version, rebuild the example
+(`flutter build apk --debug`) and run a scan on a real phone: the engine's API
+can change between versions, and the host code must follow it.
 
-Finally, rebuild a consuming app (`flutter build apk --debug`) before
-committing. Resolution failures here surface in the consumer, not in this
-package's own analysis.
-
-### `scanmynet-core`
-
-`com.creative:scanmynet-core` is the measurement engine, a dependency in the
-`tools` POM. The publish above does **not** bring it across: it writes only
-`tools`. Copy its whole folder, checksums and `maven-metadata.xml` included,
-from `scanmynet-android/local-maven-repo/com/creative/` into
-`android/local-maven-repo/com/creative/`, and delete the version it replaces.
-The version must be the one the `tools` POM names.
-
-### `traceroute`
-
-`com.synaptic-tools:traceroute` is a transitive dependency declared in the
-`tools` POM, so the publish above brings the right version across on its own.
-
-It is **not** the upstream JitPack artifact. Upstream 1.0.0 ships `.so` files
-aligned to 4 KB pages, which Android 15+ cannot load on a 16 KB-page device, so
-`scanmynet-android` vendors a rebuilt 1.0.1 in its own `local-maven-repo/`.
-See that directory's `README.md` for the source commit, the build flags, and
-how to reproduce it — that is the only place the rebuild is documented.
+The Kotlin host code lives in `android/src/main/kotlin/com/creative/tools/`.
+It came from the `tools` module of `scanmynet-android` and is now kept here.
+`HOST_VERSION` in `network/scan/NetworkScan.kt` is what each report sends as the
+SDK version.
 
 ## Updating the bundled iOS framework
 
@@ -162,14 +125,6 @@ This updates:
 - `lib/src/messages.g.dart`
 - `android/src/main/kotlin/.../Messages.g.kt`
 - `ios/scanmynet_sdk/Sources/scanmynet_sdk/Messages.g.swift`
-
-## Adding a new transitive dependency to tools
-
-When a new dependency is added to `tools/build.gradle` in `scanmynet-android`,
-it must also be added to `android/build.gradle.kts` here (since flat AAR
-references don't carry a POM). Add it under the `// Public transitive deps`
-section matching its original scope (`api` → compile scope, `implementation` →
-runtime scope).
 
 ## Releasing to pub.dev
 

@@ -27,10 +27,10 @@ dependencies:
 
 ### Android
 
-The private native AARs are bundled in
-[android/local-maven-repo/](android/local-maven-repo/). The plugin registers that
-repository with your build automatically (along with JitPack, which serves a
-transitive dependency of the native SDK) — **no Gradle changes needed on your
+The plugin's Android side has no bundled binaries. The measurement engine,
+`io.github.aau-iq:scanmynet-core`, comes from Maven Central, and so does every
+other library the plugin uses (or from Google's Maven repository). Both are in
+every Flutter app's Android build already — **no Gradle changes needed on your
 side**. Your app must be on `minSdk 24` or higher.
 
 Two things you do have to add to your app:
@@ -544,18 +544,18 @@ Branch on `alert.type` / `action.type`, never on `alertValue` / `actionValue` �
 those are display strings, sometimes templated at runtime, and are not stable
 identifiers. Unrecognised values resolve to `unknown` rather than throwing.
 
-## Bundled AARs
+## Android: the measurement engine
 
-| Artifact | Maven coordinates | Source |
-|----------|-------------------|--------|
-| `tools-1.12.aar` | `org.bitbucket.creativeadvtech:tools:1.12` | `scanmynet-android` `:tools` module |
-| `scanmynet-core-0.3.0.aar` | `com.creative:scanmynet-core:0.3.0` | `scanmynet-core`, the measurement engine `tools` runs the scan with |
-| `traceroute-1.0.1.aar` | `com.synaptic-tools:traceroute:1.0.1` | rebuilt from upstream sources for 16 KB page alignment |
+| Artifact | Maven coordinates | Where it comes from |
+|----------|-------------------|---------------------|
+| the measurement engine | `io.github.aau-iq:scanmynet-core:0.3.1-beta.1` | Maven Central, published from `scanmynet-core` |
 
-AARs are served from `android/local-maven-repo/` using standard Maven layout.
-A new version is *published* into that directory rather than copied over it, so
-that checksums and `maven-metadata.xml` stay consistent — see
-[CONTRIBUTING.md](CONTRIBUTING.md) for the command.
+The engine runs every test of a scan and builds and sends the report. The Kotlin
+under `android/src/main/kotlin/com/creative/tools/` is the small host it needs:
+it answers what only Android knows (the Wi-Fi link, the networks in range,
+location, traffic counters), runs the checks before a scan and reads the
+backend's answer. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to move to a
+newer engine.
 
 ## Bundled iOS framework
 

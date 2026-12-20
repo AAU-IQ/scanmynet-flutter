@@ -1,16 +1,19 @@
 ## Unreleased
 
-Both platforms. **Both native binaries are rebuilt.** The version number is set when this is
-released.
+Both platforms. The version number is set when this is released.
 
 * **Changed (both, bundled SDKs):** the scan now runs in one shared measurement engine on Android
   and on iOS, so both make the same report from the same code.
 
-* **Changed (Android, bundled SDK):** `tools:1.12` (was 1.11). The engine is bundled as a second
-  AAR, `scanmynet-core:0.3.0`. Your Gradle files need no
-  change: the plugin's own Maven folder serves both. The engine has native code for `arm64-v8a`,
-  `armeabi-v7a` and `x86_64`, so your app grows by a few MB.
-* **Fixed (Android, bundled SDK):** the Wi-Fi congestion step no longer fails when Android has no
+* **Changed (Android):** the plugin no longer bundles any Android binary. The engine,
+  `io.github.aau-iq:scanmynet-core:0.3.1-beta.1`, comes from Maven Central, and the small Kotlin
+  host code it needs is part of the plugin. The plugin's own Maven folder and the JitPack
+  repository are gone. Your Gradle files need no change. The engine has native code for
+  `arm64-v8a`, `armeabi-v7a` and `x86_64`, so your app grows by a few MB.
+* **Fixed (Android):** the router's make and model are taken only from the router itself. Before,
+  another device on the network (a TV, a PC) could be reported as the router. When the router
+  does not answer, those fields are empty.
+* **Fixed (Android):** the Wi-Fi congestion step no longer fails when Android has no
   saved list of nearby networks. The SDK asks Android for one scan and waits up to 8 seconds.
 * **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios` with
   Xcode 26.6 (Swift 6.3.3). The engine is inside the framework, which grows from about 1 MB to
