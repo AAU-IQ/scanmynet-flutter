@@ -20,7 +20,7 @@ dependencies:
 | Android SDK | compileSdk 36, minSdk 24 |
 | Java | 17 |
 | iOS / CocoaPods | deployment target ≥ 15.0 |
-| Xcode | 26.6+ (the bundled `ScanMyNet.xcframework` is built with Xcode 26.6, Swift 6.3.3; an older Xcode cannot import it) |
+| Xcode | 26.6+ |
 | FVM (recommended) | any |
 
 ## Platform setup
@@ -94,37 +94,25 @@ later is backed up by default.
 
 ### iOS
 
-The native iOS SDK ships as the bundled `ios/ScanMyNet.xcframework` (the
-counterpart of the Android AARs). Its three third-party Swift dependencies
-(`Alamofire`, `XMLCoder`, `BlueSocket`) are declared in
-`ios/scanmynet_sdk.podspec` and resolved from the public CocoaPods trunk during
-`pod install`.
+The plugin needs no line in your `Podfile` beyond the deployment target. On the
+first `pod install`, its podspec downloads the measurement engine
+(`ScanMyNetCore.xcframework`, about 38 MB as a zip) from its public GitHub
+release, checks the file's SHA-256 and unpacks it into the plugin's `ios/`
+folder. Later installs reuse it. The machine that runs `pod install` therefore
+needs internet access to `github.com` once, and `curl` and `unzip`, which macOS
+has.
+
+The plugin uses no other pod.
+
+> **Upgrading from 1.5.0 or earlier:** `Alamofire`, `XMLCoder` and `BlueSocket`
+> are no longer dependencies. If your `post_install` sets
+> `BUILD_LIBRARY_FOR_DISTRIBUTION` for them, remove that block, then run
+> `pod install`.
 
 > **Upgrading from 1.1.11 or earlier:** the SDK now needs **iOS 15**. Set
 > `platform :ios, '15.0'` in your app's `ios/Podfile` and raise the Runner
 > target's deployment target to match — with either left at 13.0, `pod install`
 > fails with "required a higher minimum deployment target".
-
-> **Upgrading from 1.1.5 or earlier:** `NDT7` is no longer a dependency — run
-> `pod install` and drop it from your `post_install` list if you named it there.
-
-> **Required:** the framework is compiled with library evolution, so its Swift
-> dependencies must be rebuilt the same way in the host app — otherwise the app
-> crashes at launch with a dyld `Symbol not found` error. Add this to your app's
-> `ios/Podfile` `post_install` (already present in `example/ios/Podfile`):
->
-> ```ruby
-> post_install do |installer|
->   installer.pods_project.targets.each do |target|
->     flutter_additional_ios_build_settings(target)
->     if %w[Alamofire XMLCoder BlueSocket].include?(target.name)
->       target.build_configurations.each do |config|
->         config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
->       end
->     end
->   end
-> end
-> ```
 
 ### Permissions (iOS)
 
@@ -557,16 +545,18 @@ location, traffic counters), runs the checks before a scan and reads the
 backend's answer. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to move to a
 newer engine.
 
-## Bundled iOS framework
+## iOS: the measurement engine
 
-| Artifact | Vendored at | Source |
-|----------|-------------|--------|
-| `ScanMyNet.xcframework` | `ios/ScanMyNet.xcframework` | `scanmynet-ios` `Production` scheme (v1.2.1) |
+| Artifact | Where it comes from |
+|----------|---------------------|
+| `ScanMyNetCore.xcframework` `0.3.1-beta.1` | a GitHub release of `AAU-IQ/scanmynet-artifacts`, published from `scanmynet-core`; downloaded by `ios/scanmynet_sdk.podspec` |
 
-Rebuilt from the `scanmynet-ios` repo via `xcodebuild archive` (device +
-simulator) and `xcodebuild -create-xcframework`. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the exact commands. Its third-party Swift
-dependencies are resolved from CocoaPods trunk — see [iOS setup](#ios).
+It is the same engine as on Android. The Swift under
+`ios/scanmynet_sdk/Sources/scanmynet_sdk/Host/` is the small host it needs: it
+answers what only iOS knows (the Wi-Fi link, location, traffic counters, the
+default gateway), runs the checks before a scan and reads the backend's answer.
+`Core/ScanMyNetCore.swift` is the engine's generated Swift interface. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to move to a newer engine.
 
 ## See also
 

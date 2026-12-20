@@ -6,8 +6,9 @@
 scanmynet_sdk/
 ├── android/build.gradle.kts    ← names the engine version (Maven Central)
 ├── android/src/main/kotlin/com/creative/tools/   ← Android host code for the engine
-├── ios/ScanMyNet.xcframework/   ← prebuilt native iOS SDK (vendored binary)
-├── ios/scanmynet_sdk.podspec    ← vendors the xcframework + its CocoaPods deps
+├── ios/scanmynet_sdk.podspec    ← names the engine version and downloads it (GitHub release)
+├── ios/scanmynet_sdk/Sources/   ← iOS host code for the engine, and its generated Swift interface
+├── tool/vendor_core_swift.py   ← prepares that generated Swift interface
 ├── lib/                        ← Dart/Flutter plugin code
 ├── pigeons/                    ← Pigeon platform channel definitions
 └── example/                    ← runnable demo app
@@ -15,8 +16,7 @@ scanmynet_sdk/
 
 The plugin is self-contained. New developers only need this one repo.
 
-The iOS integration uses CocoaPods only (no Swift Package Manager). The native
-SDK ships as the bundled `ios/ScanMyNet.xcframework`.
+The iOS integration uses CocoaPods only (no Swift Package Manager).
 
 ## First-time setup
 
@@ -52,66 +52,47 @@ It came from the `tools` module of `scanmynet-android` and is now kept here.
 `HOST_VERSION` in `network/scan/NetworkScan.kt` is what each report sends as the
 SDK version.
 
-## Updating the bundled iOS framework
+## Updating the measurement engine (iOS)
 
-Unlike the self-contained Android AARs, the iOS SDK is **not** standalone — it
-links three third-party frameworks (`Alamofire`, `XMLCoder`, `BlueSocket`).
-These are declared as `s.dependency` lines in `ios/scanmynet_sdk.podspec`
-and resolved from the public CocoaPods trunk during `pod install`, so they are
-**not** bundled. Only the proprietary `ScanMyNet.xcframework` is vendored.
+The iOS side has no bundled binaries either. `ios/scanmynet_sdk.podspec` names
+the engine at its top:
 
-The usual way needs no Mac: on Bitrise, run the `build_sdk` workflow of the
-`scanmynet-ios` app on the branch to bundle. Its artifact,
-`ScanMyNet.xcframework.zip`, holds the folder that replaces
-`ios/ScanMyNet.xcframework` here. Delete the old folder first, so that no file
-of the old build stays behind.
-
-To rebuild `ios/ScanMyNet.xcframework` by hand from the `scanmynet-ios` repo:
-
-```bash
-# In the scanmynet-ios repo (which has its Pods installed via `pod install`):
-xcodebuild archive -workspace ScanMyNet.xcworkspace -scheme Production \
-  -configuration 'Production Release' -destination 'generic/platform=iOS' \
-  -archivePath build/ScanMyNet-iphoneos \
-  SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
-
-xcodebuild archive -workspace ScanMyNet.xcworkspace -scheme Production \
-  -configuration 'Production Release' -destination 'generic/platform=iOS Simulator' \
-  -archivePath build/ScanMyNet-iphonesimulator \
-  SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
-
-xcodebuild -create-xcframework \
-  -framework build/ScanMyNet-iphoneos.xcarchive/Products/Library/Frameworks/ScanMyNet.framework \
-  -debug-symbols "$PWD/build/ScanMyNet-iphoneos.xcarchive/dSYMs/ScanMyNet.framework.dSYM" \
-  -framework build/ScanMyNet-iphonesimulator.xcarchive/Products/Library/Frameworks/ScanMyNet.framework \
-  -debug-symbols "$PWD/build/ScanMyNet-iphonesimulator.xcarchive/dSYMs/ScanMyNet.framework.dSYM" \
-  -output ../scanmynet_sdk/ios/ScanMyNet.xcframework
+```ruby
+core_version = 'X.Y.Z'
+core_sha256 = '…'
 ```
 
-If the SDK's own dependency set changes, update the `s.dependency` lines in
-`ios/scanmynet_sdk.podspec` to match `scanmynet-ios/Podfile.lock`.
+On `pod install` it downloads
+`ScanMyNetCore-X.Y.Z.xcframework.zip` from the GitHub releases of
+`AAU-IQ/scanmynet-artifacts`, refuses a file with another SHA-256, and unpacks
+it to `ios/ScanMyNetCore.xcframework` (git-ignored). A tag on `scanmynet-core`
+publishes a new release there.
 
-That lock file is not committed to `scanmynet-ios`, and its `Podfile` leaves
-`Alamofire` and `BlueSocket` unpinned, so the versions a framework was built
-against exist only on the machine that built it. Whoever rebuilds the framework
-must send their `Podfile.lock` with it, and the pins here must be checked
-against it before release.
+To move to another version, change three things together:
 
-### Library evolution (important)
+1. `core_version` in the podspec.
+2. `core_sha256`: the SHA-256 of that release's zip (`shasum -a 256 <zip>`).
+3. `Core/ScanMyNetCore.swift`, the engine's generated Swift interface. The
+   release zip does not contain it. Generate it in `scanmynet-core` at the same
+   tag (`bindings/ios/build-xcframework.sh`), then run:
 
-The framework is archived with `BUILD_LIBRARY_FOR_DISTRIBUTION=YES`, so it links
-against the **resilient** ABI of its Swift dependencies. The host app must
-therefore rebuild those same pods with library evolution, or the app crashes at
-launch with a dyld `Symbol not found` error (e.g. a missing Alamofire witness
-symbol). This is enforced by the `post_install` hook in `example/ios/Podfile`,
-which sets `BUILD_LIBRARY_FOR_DISTRIBUTION=YES` on `Alamofire`, `XMLCoder`, and
-`BlueSocket`. Any app consuming this plugin needs the same hook — see
-the [iOS setup section in the README](README.md#ios-setup).
+   ```bash
+   python tool/vendor_core_swift.py /path/to/ScanMyNetCore.swift
+   ```
 
-Dependency versions are pinned **exactly** in the podspec because a precompiled
-Swift binary is bound to the exact symbol tables it was built against — even a
-patch bump (e.g. Alamofire 5.11.1 → 5.11.2) can drop a symbol and crash at
-launch.
+   The tool gives five engine types a `Core` prefix (`CoreScanConfig`,
+   `CoreScanError`, `CoreScanProgress`, `CoreScanResult`, `CoreScanStep`),
+   because the Pigeon messages in the same module have those names. A generated
+   file from another engine version than the binary fails at start-up, on the
+   interface's own checksum test.
+
+Then build the example on a Mac or on CI and run a scan on a real iPhone.
+
+The Swift host code lives in `ios/scanmynet_sdk/Sources/scanmynet_sdk/Host/`.
+It came from `scanmynet-ios` and is now kept here. `hostVersion` in
+`Host/ScanMyNetManager.swift` is what each report sends as the SDK version.
+`Sources/scanmynet_sdk_objc/` holds the one Objective-C helper, which reads the
+default gateway from the routing table.
 
 ## Running Pigeon (platform channel code generation)
 

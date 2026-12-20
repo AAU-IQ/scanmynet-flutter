@@ -2,7 +2,7 @@
 
 Both platforms. The version number is set when this is released.
 
-* **Changed (both, bundled SDKs):** the scan now runs in one shared measurement engine on Android
+* **Changed (both):** the scan now runs in one shared measurement engine on Android
   and on iOS, so both make the same report from the same code.
 
 * **Changed (Android):** the plugin no longer bundles any Android binary. The engine,
@@ -15,10 +15,14 @@ Both platforms. The version number is set when this is released.
   does not answer, those fields are empty.
 * **Fixed (Android):** the Wi-Fi congestion step no longer fails when Android has no
   saved list of nearby networks. The SDK asks Android for one scan and waits up to 8 seconds.
-* **Changed (iOS, bundled SDK):** `ios/ScanMyNet.xcframework` is rebuilt from `scanmynet-ios` with
-  Xcode 26.6 (Swift 6.3.3). The engine is inside the framework, which grows from about 1 MB to
-  about 7 MB for a device. Its pods are the same three, so your `Podfile` needs no change.
-* **Fixed (iOS, bundled SDK):** on the dev environment the report link pointed at an address that
+* **Changed (iOS):** the plugin no longer bundles `ScanMyNet.xcframework`. On the first
+  `pod install`, the podspec downloads the engine (`ScanMyNetCore.xcframework` `0.3.1-beta.1`,
+  about 38 MB as a zip) from its public GitHub release and checks its SHA-256, so that machine
+  needs internet access to `github.com`. The small Swift host code the engine needs is part of
+  the plugin.
+* **Removed (iOS):** the `Alamofire`, `XMLCoder` and `BlueSocket` pods. If your `Podfile` sets
+  `BUILD_LIBRARY_FOR_DISTRIBUTION` for them in `post_install`, remove that block.
+* **Fixed (iOS):** on the dev environment the report link pointed at an address that
   no longer exists.
 * **Added:** `ScanStep.ontReading`. No scan started from Dart reports it yet, as the plugin has no
   option for the login that step needs. If you `switch` over every `ScanStep`, add a case for it.
