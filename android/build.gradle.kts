@@ -14,28 +14,6 @@ buildscript {
     }
 }
 
-// The bundled `tools` AAR is an `implementation` dependency of this library, so
-// the CONSUMING app resolves it on its own runtime classpath — not us. Declaring
-// these repositories only on this project (plain `allprojects`) therefore left a
-// pub.dev consumer with "Could not find org.bitbucket.creativeadvtech:tools",
-// because `:app` is our sibling, not our descendant.
-//
-// Inject them into every project of the consuming build instead. `projectDir` is
-// captured here (this script's project) so the URL points at THIS package
-// wherever pub unpacked it, rather than at whichever project is being configured.
-val bundledMavenRepo = uri("$projectDir/local-maven-repo")
-
-rootProject.allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        // Private AARs bundled in android/local-maven-repo/ — no external server needed.
-        maven { url = bundledMavenRepo }
-        // Required for com.github.stealthcopter:AndroidNetworkTools (transitive dep of tools).
-        maven { url = uri("https://jitpack.io") }
-    }
-}
-
 plugins {
     id("com.android.library")
 }
@@ -88,10 +66,22 @@ kotlin {
 }
 
 dependencies {
-    // Private AARs served from android/local-maven-repo/ (proper Maven layout avoids the
-    // "direct local .aar deps not supported when building an AAR" AGP restriction).
-    // Gradle reads the tools POM and resolves all transitive deps automatically.
-    implementation("org.bitbucket.creativeadvtech:tools:1.12")
+    // The shared measurement engine, from Maven Central. It does every test of a scan and builds
+    // and sends the report; the Kotlin under com.creative.tools only answers what Android alone
+    // knows (Wi-Fi, location, traffic counters) and reads the backend's answer.
+    implementation("io.github.aau-iq:scanmynet-core:0.3.1-beta.1")
+
+    // What that Kotlin host code needs. All of it is on Google's Maven repository or Maven
+    // Central, which every Flutter app's Android build already has.
+    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("io.reactivex.rxjava3:rxkotlin:3.0.1")
+    implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
+    implementation("io.reactivex.rxjava3:rxjava:3.1.12")
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation("com.squareup.retrofit2:adapter-rxjava3:3.0.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:5.3.2")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 
     testImplementation("org.jetbrains.kotlin:kotlin-test")
     testImplementation("org.mockito:mockito-core:5.0.0")
