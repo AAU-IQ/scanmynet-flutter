@@ -1,6 +1,6 @@
-## Unreleased
+## 2.0.0
 
-Both platforms. The version number is set when this is released.
+Both platforms.
 
 * **Changed (both):** the scan now runs in one shared measurement engine on Android
   and on iOS, so both make the same report from the same code.

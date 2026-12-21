@@ -9,7 +9,7 @@ backend.
 
 ```yaml
 dependencies:
-  scanmynet_sdk: ^1.5.0
+  scanmynet_sdk: ^2.0.0
 ```
 
 ## Prerequisites
