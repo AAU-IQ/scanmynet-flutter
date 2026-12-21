@@ -1,3 +1,36 @@
+## Unreleased
+
+Both platforms. The version number is set when this is released.
+
+* **Changed (both):** the scan now runs in one shared measurement engine on Android
+  and on iOS, so both make the same report from the same code.
+
+* **Changed (Android):** the plugin no longer bundles any Android binary. The engine,
+  `io.github.aau-iq:scanmynet-core:0.3.1-beta.2`, comes from Maven Central, and the small Kotlin
+  host code it needs is part of the plugin. The plugin's own Maven folder and the JitPack
+  repository are gone. Your Gradle files need no change. The engine has native code for
+  `arm64-v8a`, `armeabi-v7a` and `x86_64`, so your app grows by a few MB.
+* **Fixed (Android):** the router's make and model are taken only from the router itself. Before,
+  another device on the network (a TV, a PC) could be reported as the router. When the router
+  does not answer, those fields are empty.
+* **Fixed (Android):** the Wi-Fi congestion step no longer fails when Android has no
+  saved list of nearby networks. The SDK asks Android for one scan and waits up to 8 seconds.
+* **Changed (iOS):** the plugin no longer bundles `ScanMyNet.xcframework`. On the first
+  `pod install`, the podspec downloads the engine `0.3.1-beta.2` from its public GitHub release
+  (`ScanMyNetCore.xcframework`, about 38 MB as a zip, and its Swift interface) and checks the
+  SHA-256 of both, so that machine needs internet access to `github.com`. The small Swift host
+  code the engine needs is part of the plugin.
+* **Removed (iOS):** the `Alamofire`, `XMLCoder` and `BlueSocket` pods. If your `Podfile` sets
+  `BUILD_LIBRARY_FOR_DISTRIBUTION` for them in `post_install`, remove that block.
+* **Fixed (iOS):** on the dev environment the report link pointed at an address that
+  no longer exists.
+* **Added:** `ScanProgress.skippedReason`. When the router keeps UPnP off, the router step is no
+  longer an error: its progress event carries the reason in English, and the router's make and
+  model stay empty. No `ScanError` comes for it.
+* **Added:** `ScanStep.ontReading`. No scan started from Dart reports it yet, as the plugin has no
+  option for the login that step needs. If you `switch` over every `ScanStep`, add a case for it.
+* **Pigeon schema 7** (was 5), for the new step and the skipped reason.
+
 ## 1.5.0
 
 Both platforms. **Both native binaries are rebuilt in this release** (the bundled Android

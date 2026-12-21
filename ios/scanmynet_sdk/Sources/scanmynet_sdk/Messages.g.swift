@@ -199,7 +199,7 @@ enum ScanEnvironment: Int {
   case custom = 3
 }
 
-/// Android `NetworkScanStep` — 13 values in source declaration order.
+/// Android `NetworkScanStep`, in the order the steps run, but for the one added last.
 /// iOS has no equivalent enum (it emits a free-text stage label string), so on
 /// iOS [ScanProgress.currentStep]/[nextStep] are null and [label] is set.
 enum ScanStep: Int {
@@ -216,6 +216,10 @@ enum ScanStep: Int {
   case lanDiscovery = 10
   case additionalData = 11
   case resultSubmission = 12
+  /// Reading the fibre box (ONT). It runs only when the scan is given a login for it, and this
+  /// plugin has no option for one yet, so no scan started from Dart reports this step.
+  /// Last in the list: the codec sends a step by its position, so the others keep theirs.
+  case ontReading = 13
 }
 
 /// Android `NetworkScanResultStatus`. (Source declares
@@ -401,6 +405,10 @@ struct ScanProgress: Hashable {
   var label: String? = nil
   /// Android `NetworkScanProgress.duration` (ms). Null on iOS.
   var durationMs: Int64? = nil
+  /// Set when the step that just ended ran but had nothing to report, and says why in English.
+  /// Today only the router step sets it: the router keeps UPnP off, so its make and model are
+  /// not known. This is not an error and no [ScanError] comes with it. Null otherwise.
+  var skippedReason: String? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -410,13 +418,15 @@ struct ScanProgress: Hashable {
     let nextStep: ScanStep? = nilOrValue(pigeonVar_list[2])
     let label: String? = nilOrValue(pigeonVar_list[3])
     let durationMs: Int64? = nilOrValue(pigeonVar_list[4])
+    let skippedReason: String? = nilOrValue(pigeonVar_list[5])
 
     return ScanProgress(
       percent: percent,
       currentStep: currentStep,
       nextStep: nextStep,
       label: label,
-      durationMs: durationMs
+      durationMs: durationMs,
+      skippedReason: skippedReason
     )
   }
   func toList() -> [Any?] {
@@ -426,13 +436,14 @@ struct ScanProgress: Hashable {
       nextStep,
       label,
       durationMs,
+      skippedReason,
     ]
   }
   static func == (lhs: ScanProgress, rhs: ScanProgress) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return deepEqualsMessages(lhs.percent, rhs.percent) && deepEqualsMessages(lhs.currentStep, rhs.currentStep) && deepEqualsMessages(lhs.nextStep, rhs.nextStep) && deepEqualsMessages(lhs.label, rhs.label) && deepEqualsMessages(lhs.durationMs, rhs.durationMs)
+    return deepEqualsMessages(lhs.percent, rhs.percent) && deepEqualsMessages(lhs.currentStep, rhs.currentStep) && deepEqualsMessages(lhs.nextStep, rhs.nextStep) && deepEqualsMessages(lhs.label, rhs.label) && deepEqualsMessages(lhs.durationMs, rhs.durationMs) && deepEqualsMessages(lhs.skippedReason, rhs.skippedReason)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -442,6 +453,7 @@ struct ScanProgress: Hashable {
     deepHashMessages(value: nextStep, hasher: &hasher)
     deepHashMessages(value: label, hasher: &hasher)
     deepHashMessages(value: durationMs, hasher: &hasher)
+    deepHashMessages(value: skippedReason, hasher: &hasher)
   }
 }
 

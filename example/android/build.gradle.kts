@@ -1,8 +1,7 @@
 // Deliberately only the stock repositories a `flutter create` app ships with.
-// The plugin registers its own bundled AAR repo (and JitPack) with the build,
-// so the example exercises the exact resolution path a pub.dev consumer gets.
-// Do NOT add the plugin's local-maven-repo here — doing so previously masked a
-// bug where consumers could not resolve `tools` at all.
+// Everything the plugin needs is on Google's Maven repository or Maven Central,
+// so the example resolves it exactly as a pub.dev consumer does. Do not add a
+// repository here: it would hide a dependency a real app cannot download.
 allprojects {
     repositories {
         google()

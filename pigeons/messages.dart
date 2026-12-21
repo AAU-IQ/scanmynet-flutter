@@ -58,7 +58,7 @@ enum ScanEnvironment {
   custom,
 }
 
-/// Android `NetworkScanStep` — 13 values in source declaration order.
+/// Android `NetworkScanStep`, in the order the steps run, but for the one added last.
 /// iOS has no equivalent enum (it emits a free-text stage label string), so on
 /// iOS [ScanProgress.currentStep]/[nextStep] are null and [label] is set.
 enum ScanStep {
@@ -75,6 +75,11 @@ enum ScanStep {
   lanDiscovery,
   additionalData,
   resultSubmission,
+
+  /// Reading the fibre box (ONT). It runs only when the scan is given a login for it, and this
+  /// plugin has no option for one yet, so no scan started from Dart reports this step.
+  /// Last in the list: the codec sends a step by its position, so the others keep theirs.
+  ontReading,
 }
 
 /// Android `NetworkScanResultStatus`. (Source declares
@@ -210,6 +215,7 @@ class ScanProgress {
     this.nextStep,
     this.label,
     this.durationMs,
+    this.skippedReason,
   });
 
   /// 0..100. Native normalizes to this range.
@@ -230,6 +236,11 @@ class ScanProgress {
 
   /// Android `NetworkScanProgress.duration` (ms). Null on iOS.
   int? durationMs;
+
+  /// Set when the step that just ended ran but had nothing to report, and says why in English.
+  /// Today only the router step sets it: the router keeps UPnP off, so its make and model are
+  /// not known. This is not an error and no [ScanError] comes with it. Null otherwise.
+  String? skippedReason;
 }
 
 /// Terminal success. Android `ReportResponseDto.data`; iOS

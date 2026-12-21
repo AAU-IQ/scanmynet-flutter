@@ -4,10 +4,10 @@
 
 ```
 scanmynet_sdk/
-├── android/local-maven-repo/   ← private AARs as a local Maven repo
-├── android/build.gradle.kts
-├── ios/ScanMyNet.xcframework/   ← prebuilt native iOS SDK (vendored binary)
-├── ios/scanmynet_sdk.podspec    ← vendors the xcframework + its CocoaPods deps
+├── android/build.gradle.kts    ← names the engine version (Maven Central)
+├── android/src/main/kotlin/com/creative/tools/   ← Android host code for the engine
+├── ios/scanmynet_sdk.podspec    ← names the engine version and downloads it (GitHub release)
+├── ios/scanmynet_sdk/Sources/   ← iOS host code for the engine
 ├── lib/                        ← Dart/Flutter plugin code
 ├── pigeons/                    ← Pigeon platform channel definitions
 └── example/                    ← runnable demo app
@@ -15,9 +15,7 @@ scanmynet_sdk/
 
 The plugin is self-contained. New developers only need this one repo.
 
-The iOS integration uses CocoaPods only (no Swift Package Manager). The native
-SDK ships as the bundled `ios/ScanMyNet.xcframework` — the iOS counterpart of the
-Android `tools` AAR.
+The iOS integration uses CocoaPods only (no Swift Package Manager).
 
 ## First-time setup
 
@@ -34,106 +32,62 @@ cd example
 fvm flutter build apk --release "--dart-define=SMN_API_KEY=<api-key>"
 ```
 
-## Updating the bundled AARs
+## Updating the measurement engine (Android)
 
-The private AARs live in `android/local-maven-repo/` in standard Maven layout —
-not just the `.aar` files but a `.pom`, a `.module`, four checksums per file,
-and a `maven-metadata.xml` listing every version. Hand-copying an AAR leaves
-all of those stale, and Gradle then either rejects the artifact or silently
-resolves the previous version.
-
-So publish into this directory rather than copying into it. `:tools` has a
-`bundled` Maven repository for exactly that:
-
-```bash
-# In the scanmynet-android repo, after bumping `version` in tools/build.gradle:
-./gradlew :tools:publishReleasePublicationToBundledRepository     -PbundledRepoDir=/absolute/path/to/scanmynet_sdk/android/local-maven-repo
-```
-
-That writes the new version directory, its checksums, and an updated
-`maven-metadata.xml`. Then point the plugin at it:
+The Android side has no bundled binaries. The engine is one line in
+`android/build.gradle.kts`:
 
 ```kotlin
-// android/build.gradle.kts
-implementation("org.bitbucket.creativeadvtech:tools:X.Y")
+implementation("io.github.aau-iq:scanmynet-core:X.Y.Z")
 ```
 
-Delete the superseded version directory in the same commit — the plugin
-resolves exactly one version, and every other one is dead weight shipped to
-every consumer. Then delete `tools/maven-metadata.xml*` and publish again.
-Re-running the publish alone is not enough: Gradle merges into the existing
-`maven-metadata.xml` rather than rewriting it, so it keeps advertising the
-version you just deleted.
+Gradle downloads it from Maven Central. A tag on `scanmynet-core` publishes a
+new version there. After changing the version, rebuild the example
+(`flutter build apk --debug`) and run a scan on a real phone: the engine's API
+can change between versions, and the host code must follow it.
 
-Finally, rebuild a consuming app (`flutter build apk --debug`) before
-committing. Resolution failures here surface in the consumer, not in this
-package's own analysis.
+The Kotlin host code lives in `android/src/main/kotlin/com/creative/tools/`.
+It came from the `tools` module of `scanmynet-android` and is now kept here.
+`HOST_VERSION` in `network/scan/NetworkScan.kt` is what each report sends as the
+SDK version.
 
-### `traceroute`
+## Updating the measurement engine (iOS)
 
-`com.synaptic-tools:traceroute` is a transitive dependency declared in the
-`tools` POM, so the publish above brings the right version across on its own.
+The iOS side has no bundled binaries either. `ios/scanmynet_sdk.podspec` names
+the engine at its top:
 
-It is **not** the upstream JitPack artifact. Upstream 1.0.0 ships `.so` files
-aligned to 4 KB pages, which Android 15+ cannot load on a 16 KB-page device, so
-`scanmynet-android` vendors a rebuilt 1.0.1 in its own `local-maven-repo/`.
-See that directory's `README.md` for the source commit, the build flags, and
-how to reproduce it — that is the only place the rebuild is documented.
-
-## Updating the bundled iOS framework
-
-Unlike the self-contained Android AARs, the iOS SDK is **not** standalone — it
-links three third-party frameworks (`Alamofire`, `XMLCoder`, `BlueSocket`).
-These are declared as `s.dependency` lines in `ios/scanmynet_sdk.podspec`
-and resolved from the public CocoaPods trunk during `pod install`, so they are
-**not** bundled. Only the proprietary `ScanMyNet.xcframework` is vendored.
-
-To rebuild `ios/ScanMyNet.xcframework` from the `scanmynet-ios` repo:
-
-```bash
-# In the scanmynet-ios repo (which has its Pods installed via `pod install`):
-xcodebuild archive -workspace ScanMyNet.xcworkspace -scheme Production \
-  -configuration 'Production Release' -destination 'generic/platform=iOS' \
-  -archivePath build/ScanMyNet-iphoneos \
-  SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
-
-xcodebuild archive -workspace ScanMyNet.xcworkspace -scheme Production \
-  -configuration 'Production Release' -destination 'generic/platform=iOS Simulator' \
-  -archivePath build/ScanMyNet-iphonesimulator \
-  SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
-
-xcodebuild -create-xcframework \
-  -framework build/ScanMyNet-iphoneos.xcarchive/Products/Library/Frameworks/ScanMyNet.framework \
-  -debug-symbols "$PWD/build/ScanMyNet-iphoneos.xcarchive/dSYMs/ScanMyNet.framework.dSYM" \
-  -framework build/ScanMyNet-iphonesimulator.xcarchive/Products/Library/Frameworks/ScanMyNet.framework \
-  -debug-symbols "$PWD/build/ScanMyNet-iphonesimulator.xcarchive/dSYMs/ScanMyNet.framework.dSYM" \
-  -output ../scanmynet_sdk/ios/ScanMyNet.xcframework
+```ruby
+core_version = 'X.Y.Z'
+core_zip_sha256 = '…'
+core_swift_sha256 = '…'
 ```
 
-If the SDK's own dependency set changes, update the `s.dependency` lines in
-`ios/scanmynet_sdk.podspec` to match `scanmynet-ios/Podfile.lock`.
+On `pod install` it downloads two files from the release `vX.Y.Z` of
+`AAU-IQ/scanmynet-artifacts`, and refuses either one with another SHA-256:
 
-That lock file is not committed to `scanmynet-ios`, and its `Podfile` leaves
-`Alamofire` and `BlueSocket` unpinned, so the versions a framework was built
-against exist only on the machine that built it. Whoever rebuilds the framework
-must send their `Podfile.lock` with it, and the pins here must be checked
-against it before release.
+- `ScanMyNetCore-X.Y.Z.xcframework.zip`, the compiled engine, unpacked to
+  `ios/ScanMyNetCore.xcframework`.
+- `ScanMyNetCore-X.Y.Z.swift`, the Swift interface generated from that same
+  build, saved as `Core/ScanMyNetCore.swift`.
 
-### Library evolution (important)
+Both are git-ignored. A tag on `scanmynet-core` publishes a new release there.
 
-The framework is archived with `BUILD_LIBRARY_FOR_DISTRIBUTION=YES`, so it links
-against the **resilient** ABI of its Swift dependencies. The host app must
-therefore rebuild those same pods with library evolution, or the app crashes at
-launch with a dyld `Symbol not found` error (e.g. a missing Alamofire witness
-symbol). This is enforced by the `post_install` hook in `example/ios/Podfile`,
-which sets `BUILD_LIBRARY_FOR_DISTRIBUTION=YES` on `Alamofire`, `XMLCoder`, and
-`BlueSocket`. Any app consuming this plugin needs the same hook — see
-the [iOS setup section in the README](README.md#ios-setup).
+To move to another version, change the three values together. GitHub shows the
+SHA-256 of each file on the release page.
 
-Dependency versions are pinned **exactly** in the podspec because a precompiled
-Swift binary is bound to the exact symbol tables it was built against — even a
-patch bump (e.g. Alamofire 5.11.1 → 5.11.2) can drop a symbol and crash at
-launch.
+While it saves the Swift interface, the podspec makes its types internal and
+gives five of them a `Core` prefix (`CoreScanConfig`, `CoreScanError`,
+`CoreScanProgress`, `CoreScanResult`, `CoreScanStep`), because the Pigeon
+messages in the same module have those names.
+
+Then build the example on a Mac or on CI and run a scan on a real iPhone. The
+engine's API can change between versions, and the host code must follow it.
+
+The Swift host code lives in `ios/scanmynet_sdk/Sources/scanmynet_sdk/Host/`.
+It came from `scanmynet-ios` and is now kept here. `hostVersion` in
+`Host/ScanMyNetManager.swift` is what each report sends as the SDK version.
+`Sources/scanmynet_sdk_objc/` holds the one Objective-C helper, which reads the
+default gateway from the routing table.
 
 ## Running Pigeon (platform channel code generation)
 
@@ -147,14 +101,6 @@ This updates:
 - `lib/src/messages.g.dart`
 - `android/src/main/kotlin/.../Messages.g.kt`
 - `ios/scanmynet_sdk/Sources/scanmynet_sdk/Messages.g.swift`
-
-## Adding a new transitive dependency to tools
-
-When a new dependency is added to `tools/build.gradle` in `scanmynet-android`,
-it must also be added to `android/build.gradle.kts` here (since flat AAR
-references don't carry a POM). Add it under the `// Public transitive deps`
-section matching its original scope (`api` → compile scope, `implementation` →
-runtime scope).
 
 ## Releasing to pub.dev
 

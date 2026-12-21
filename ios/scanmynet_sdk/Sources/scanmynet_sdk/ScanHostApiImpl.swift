@@ -1,9 +1,8 @@
 import Foundation
-import ScanMyNet
 
-/// Bridges the Pigeon `ScanHostApi` (Dart -> native) onto the RouteThis
-/// `ScanMyNet` SDK (`ScanMyNetManager` / `ScanMyNetDelegate`), and forwards the
-/// SDK's delegate callbacks back to Dart through `flutterApi`.
+/// Bridges the Pigeon `ScanHostApi` (Dart -> native) onto `ScanMyNetManager`,
+/// which runs the scan in the shared engine, and forwards its delegate
+/// callbacks back to Dart through `flutterApi`.
 ///
 /// Threading: the SDK drives its services off background queues, so delegate
 /// callbacks may arrive on any thread — but the Pigeon channel must be invoked
@@ -25,7 +24,7 @@ final class ScanHostApiImpl: NSObject, ScanHostApi {
   private var lastPercent: Double = 0
 
   /// Must match `.schemaVersion` in Dart.
-  private static let schemaVersion: Int64 = 5
+  private static let schemaVersion: Int64 = 7
 
   init(flutterApi: ScanFlutterApi) {
     self.flutterApi = flutterApi
@@ -125,6 +124,11 @@ extension ScanHostApiImpl: ScanMyNetDelegate {
 
   func nextScanStarted(value: String) {
     let progress = ScanProgress(percent: lastPercent, label: value)
+    onMain { self.flutterApi.onProgress(progress: progress) { _ in } }
+  }
+
+  func scanStepSkipped(type: String, reason: String) {
+    let progress = ScanProgress(percent: lastPercent, label: type, skippedReason: reason)
     onMain { self.flutterApi.onProgress(progress: progress) { _ in } }
   }
 

@@ -227,7 +227,7 @@ enum class ScanEnvironment(val raw: Int) {
 }
 
 /**
- * Android `NetworkScanStep` — 13 values in source declaration order.
+ * Android `NetworkScanStep`, in the order the steps run, but for the one added last.
  * iOS has no equivalent enum (it emits a free-text stage label string), so on
  * iOS [ScanProgress.currentStep]/[nextStep] are null and [label] is set.
  */
@@ -244,7 +244,13 @@ enum class ScanStep(val raw: Int) {
   CONNECTION_QUALITY_TEST(9),
   LAN_DISCOVERY(10),
   ADDITIONAL_DATA(11),
-  RESULT_SUBMISSION(12);
+  RESULT_SUBMISSION(12),
+  /**
+   * Reading the fibre box (ONT). It runs only when the scan is given a login for it, and this
+   * plugin has no option for one yet, so no scan started from Dart reports this step.
+   * Last in the list: the codec sends a step by its position, so the others keep theirs.
+   */
+  ONT_READING(13);
 
   companion object {
     fun ofRaw(raw: Int): ScanStep? {
@@ -475,7 +481,13 @@ data class ScanProgress (
    */
   val label: String? = null,
   /** Android `NetworkScanProgress.duration` (ms). Null on iOS. */
-  val durationMs: Long? = null
+  val durationMs: Long? = null,
+  /**
+   * Set when the step that just ended ran but had nothing to report, and says why in English.
+   * Today only the router step sets it: the router keeps UPnP off, so its make and model are
+   * not known. This is not an error and no [ScanError] comes with it. Null otherwise.
+   */
+  val skippedReason: String? = null
 )
  {
   companion object {
@@ -485,7 +497,8 @@ data class ScanProgress (
       val nextStep = pigeonVar_list[2] as ScanStep?
       val label = pigeonVar_list[3] as String?
       val durationMs = pigeonVar_list[4] as Long?
-      return ScanProgress(percent, currentStep, nextStep, label, durationMs)
+      val skippedReason = pigeonVar_list[5] as String?
+      return ScanProgress(percent, currentStep, nextStep, label, durationMs, skippedReason)
     }
   }
   fun toList(): List<Any?> {
@@ -495,6 +508,7 @@ data class ScanProgress (
       nextStep,
       label,
       durationMs,
+      skippedReason,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -505,7 +519,7 @@ data class ScanProgress (
       return true
     }
     val other = other as ScanProgress
-    return MessagesPigeonUtils.deepEquals(this.percent, other.percent) && MessagesPigeonUtils.deepEquals(this.currentStep, other.currentStep) && MessagesPigeonUtils.deepEquals(this.nextStep, other.nextStep) && MessagesPigeonUtils.deepEquals(this.label, other.label) && MessagesPigeonUtils.deepEquals(this.durationMs, other.durationMs)
+    return MessagesPigeonUtils.deepEquals(this.percent, other.percent) && MessagesPigeonUtils.deepEquals(this.currentStep, other.currentStep) && MessagesPigeonUtils.deepEquals(this.nextStep, other.nextStep) && MessagesPigeonUtils.deepEquals(this.label, other.label) && MessagesPigeonUtils.deepEquals(this.durationMs, other.durationMs) && MessagesPigeonUtils.deepEquals(this.skippedReason, other.skippedReason)
   }
 
   override fun hashCode(): Int {
@@ -515,6 +529,7 @@ data class ScanProgress (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.nextStep)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.label)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.durationMs)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.skippedReason)
     return result
   }
 }
